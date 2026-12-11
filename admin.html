@@ -181,7 +181,7 @@ async function sondages(){
 
 // jeu
 async function jeu(){const {data,error}=await sb.rpc('classement');if(error)return err(error);
-  app.innerHTML=`<h2 class="big">Flappy Cygne</h2><p class="sub">Le jeu caché du site : 5 clics rapides sur le logo en haut (ou le code Konami sur ordinateur), ou le lien pigiercrew.fr/#flappy.</p>
+  app.innerHTML=`<h2 class="big">Flappy Cygne</h2><p class="sub">Accessible depuis l’accueil, le menu et le lien pigiercrew.fr/#flappy.</p>
   <div class="grid"><div class="card"><h3 style="font-family:Saira,sans-serif;margin-bottom:12px">Top 10</h3>${data.length?'<ol style="margin:0;padding-left:20px">'+data.map(x=>`<li>${esc(x.pseudo)} · <b>${x.score}</b></li>`).join('')+'</ol>':'<p class="empty">Aucun score.</p>'}</div>
   <div class="card"><h3 style="font-family:Saira,sans-serif;margin-bottom:8px">Nouvelle saison</h3><p class="sub">Efface tous les scores, par exemple avant un tournoi.</p><button class="btn r" id="rs">Réinitialiser le classement</button></div></div>`;
   $('rs').onclick=async()=>{if(!confirm('Effacer tous les scores ?'))return;const r=await sb.from('scores').delete().neq('device','');if(r.error)return err(r.error);toast('Classement remis à zéro');jeu()}}
