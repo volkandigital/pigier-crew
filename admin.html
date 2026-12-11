@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1A4067">
+<title>Espace bureau · Pigier Crew</title>
+<link rel="icon" type="image/svg+xml" href="logo-bleu.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Saira:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--navy:#1A4067;--sky:#8DB8E8;--bg:#F2F5F9;--card:#fff;--ink:#0F2238;--mut:#55657A;--line:#D5DFEB;--ok:#2FB36B;--bad:#C0392B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1}
+.big{font-family:"Saira Condensed",sans-serif;font-weight:800;text-transform:uppercase}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--navy);color:#fff}
+.w{max-width:1080px;margin:0 auto;padding-inline:max(4vw,16px)}
+.hb{display:flex;align-items:center;gap:16px;min-height:68px}
+.hb img{height:40px}
+.hb span{font-family:Saira,sans-serif;font-weight:700;opacity:.8}
+.hb .x{margin-left:auto}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.tabs button{flex:none;min-height:40px;padding:0 14px;border:1.5px solid rgba(255,255,255,.3);border-radius:4px;background:none;color:#DCE6F2;font-family:Saira,sans-serif;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.tabs b{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;border-radius:10px;background:var(--sky);color:var(--ink);font-size:12px;padding:0 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--navy);border-radius:4px;background:var(--navy);color:#fff;font-family:Saira,sans-serif;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.o{background:none;color:var(--navy)}
+.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+.btn.r{background:none;border-color:var(--bad);color:var(--bad)}
+.btn.g{background:var(--ok);border-color:var(--ok)}
+.btn.wh{background:none;border-color:rgba(255,255,255,.5);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+main{padding-block:32px 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:4px;padding:8px 12px;background:#fff;font-weight:400;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+input[type=checkbox]{width:20px;min-height:20px}
+.chk{display:flex;align-items:center;gap:10px}
+h2.big{font-size:38px;color:var(--navy);margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 20px}
+.list{display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.item b{font-family:Saira,sans-serif;font-size:18px;display:block}
+.item p{margin:4px 0 0;color:var(--mut);font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
+.item small{color:var(--mut);font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px;background:var(--bg);color:var(--mut);margin-left:6px}
+.tag.on{background:var(--ok);color:#fff}
+.msg{padding:12px 14px;border-radius:4px;font-weight:700}
+.msg.ok{background:#E3F5EB;color:#1C6B41}.msg.err{background:#FBE6E3;color:var(--bad)}
+.msg[hidden]{display:none}
+.login{max-width:440px;margin:48px auto}
+.login h1{font-size:44px;color:var(--navy);margin-bottom:8px}
+.lk{background:none;border:0;padding:0;color:var(--navy);font-weight:700;text-decoration:underline;cursor:pointer;justify-self:start}
+.bar{height:8px;border-radius:4px;background:var(--bg);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--sky)}
+.empty{color:var(--mut);padding:18px 0}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button{min-height:36px;padding:0 12px;border:1.5px solid var(--line);border-radius:4px;background:#fff;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:4px;font-weight:700;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="hb"><a href="/"><img src="logo-blanc.svg" alt="Pigier Crew"></a><span>Espace bureau</span><button class="btn wh s x" id="out" hidden>Se déconnecter</button></div>
+<nav class="tabs" id="tabs" hidden></nav>
+</div></header>
+<main class="w" id="app"><p class="empty">Chargement…</p></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+{
+const sb=supabase.createClient('https://mihhtsaznkozailfbayo.supabase.co','sb_publishable_xzh_1X1GvHYXAU8iuvl-Gw_RpcemMZi');
+const $=id=>document.getElementById(id),app=$('app');
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const here=location.origin+location.pathname;
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)};
+const POLES=['Bureau','Communication','Événements','Partenariats','Vie du campus'];
+const fmt=d=>new Date(d).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const toLocal=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
+
+// ---------- connexion ----------
+let mode='in',recovery=false;
+function loginView(info){$('tabs').hidden=true;$('out').hidden=true;
+  const t={in:['Connexion','Se connecter'],up:['Créer mon accès','Créer mon accès'],reset:['Mot de passe oublié','Recevoir le lien'],newpw:['Nouveau mot de passe','Enregistrer']}[mode];
+  app.innerHTML=`<div class="login card"><h1 class="big">${t[0]}</h1><p class="sub">${mode==='up'?'Uniquement pour les adresses autorisées par le bureau. Un e-mail de confirmation te sera envoyé.':mode==='reset'?'Tu vas recevoir un lien pour choisir un nouveau mot de passe.':mode==='newpw'?'Choisis ton nouveau mot de passe.':'Réservé aux membres du bureau du Crew.'}</p>
+  <form id="lf">${mode!=='newpw'?'<label>E-mail<input id="le" type="email" autocomplete="email" required></label>':''}${mode!=='reset'?`<label>Mot de passe<input id="lp" type="password" minlength="8" autocomplete="${mode==='in'?'current-password':'new-password'}" required></label>`:''}
+  <p class="msg ${info&&info.ok?'ok':'err'}" id="lm" ${info?'':'hidden'}>${info?esc(info.t):''}</p><button class="btn" type="submit">${t[1]}</button>
+  ${mode==='in'?'<button type="button" class="lk" data-m="reset">Mot de passe oublié ?</button><button type="button" class="lk" data-m="up">Première fois ? Créer mon accès</button>':mode!=='newpw'?'<button type="button" class="lk" data-m="in">Retour à la connexion</button>':''}</form></div>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;loginView()});
+  $('lf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('.btn');btn.disabled=true;const em=$('le')&&$('le').value.trim().toLowerCase(),pw=$('lp')&&$('lp').value;let r;
+    if(mode==='in')r=await sb.auth.signInWithPassword({email:em,password:pw});
+    else if(mode==='up'){r=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:here}});if(!r.error){mode='in';return loginView({ok:1,t:'C’est presque fini : clique sur le lien reçu par e-mail pour activer ton accès, puis connecte-toi.'})}}
+    else if(mode==='reset'){r=await sb.auth.resetPasswordForEmail(em,{redirectTo:here});if(!r.error){mode='in';return loginView({ok:1,t:'Si cette adresse a un accès, un lien vient de lui être envoyé.'})}}
+    else{r=await sb.auth.updateUser({password:pw});if(!r.error){recovery=false;mode='in';toast('Mot de passe modifié');return start()}}
+    btn.disabled=false;if(r.error){const m=r.error.message||'';$('lm').className='msg err';$('lm').hidden=false;$('lm').textContent=/confirm/i.test(m)?'Adresse pas encore confirmée : clique sur le lien reçu par e-mail.':/Invalid login/i.test(m)?'E-mail ou mot de passe incorrect.':/rate|seconds/i.test(m)?'Trop d’essais, réessaie dans quelques minutes.':/registered/i.test(m)?'Ce compte existe déjà : connecte-toi.':m}}}
+sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){recovery=true;mode='newpw';loginView()}});
+$('out').onclick=async()=>{await sb.auth.signOut();mode='in';loginView()};
+
+async function start(){if(recovery)return;const {data:{session}}=await sb.auth.getSession();if(!session)return loginView();
+  const {data:ok}=await sb.rpc('is_admin');if(!ok){await sb.auth.signOut();mode='in';return loginView({t:'Ce compte n’a pas accès à l’espace bureau. Demande à un membre du bureau de t’ajouter dans l’onglet Équipe.'})}
+  $('out').hidden=false;$('tabs').hidden=false;nav()}
+
+// ---------- sections ----------
+const S={
+ idees:{t:'Idées',custom:idees},
+ actus:{t:'Actus',table:'actus',order:['created_at',false],sub:'Les actus apparaissent dans l’onglet Actualités, avec les réactions des étudiants.',
+   f:[['titre','Titre','text',1],['texte','Texte','area'],['tag','Étiquette','sel',0,['Annonce','Événement','Retour','Info','Partenaire']]],
+   show:x=>[x.titre,x.texte,x.tag+' · '+fmt(x.created_at)]},
+ evenements:{t:'Événements',table:'evenements',order:['debut',true],sub:'Le prochain événement à venir s’affiche avec un compte à rebours sur l’accueil.',
+   f:[['titre','Nom de l’événement','text',1],['lieu','Lieu','text'],['debut','Date et heure','dt',1]],
+   show:x=>[x.titre,x.lieu,fmt(x.debut)+(Date.parse(x.debut)<Date.now()?' · passé':'')]},
+ projets:{t:'Projets',table:'projets',order:['ordre',true],sub:'Onglet « Nos projets ». Tant qu’il n’y a aucun projet, le site affiche « Projet à venir ».',
+   f:[['titre','Titre','text',1],['texte','Description','area'],['date_txt','Date affichée','text',0,null,'Ex. Mars 2027'],['statut','Statut','sel',0,['En préparation','Inscriptions ouvertes','Complet','Terminé']],['ordre','Ordre d’affichage','num']],
+   show:x=>[x.titre,x.texte,x.date_txt+' · '+x.statut]},
+ bons_plans:{t:'Bons plans',table:'bons_plans',order:['ordre',true],sub:'Décoche « Exemple » pour les vraies offres. Le code n’est visible qu’en touchant « Afficher le code ».',
+   f:[['valeur','Réduction','text',1,null,'Ex. -10 %'],['partenaire','Partenaire','text',1],['detail','Détail de l’offre','text'],['code','Code','text'],['exemple','Exemple (offre fictive)','chk'],['ordre','Ordre d’affichage','num']],
+   show:x=>[x.valeur+' · '+x.partenaire,x.detail,(x.code?'Code '+x.code:'Sans code')+(x.exemple?' · exemple':'')]},
+ membres:{t:'Membres',table:'membres',order:['ordre',true],sub:'Le cercle du Crew se met à jour tout seul. Le pôle « Bureau » forme le cercle intérieur.',
+   f:[['nom','Prénom et nom','text',1],['pole','Pôle','sel',1,POLES],['role','Rôle','text',1],['mission','Mission','area'],['ordre','Ordre d’affichage','num']],
+   show:x=>[x.nom,x.mission,x.pole+' · '+x.role]},
+ sondages:{t:'Sondage',custom:sondages},
+ jeu:{t:'Flappy Cygne',custom:jeu},
+ equipe:{t:'Équipe',custom:equipe}};
+let cur='idees';
+function nav(){$('tabs').innerHTML=Object.entries(S).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${v.t}${k==='idees'?'<b id="nb" hidden></b>':''}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;nav()});badge();const s=S[cur];s.custom?s.custom():crud(s)}
+async function badge(){const {count}=await sb.from('idees').select('id',{count:'exact',head:true}).eq('statut','attente');const b=$('nb');if(b&&count){b.hidden=false;b.textContent=count}}
+const err=e=>{toast('Erreur : '+(e.message||e));console.error(e)};
+
+// formulaire générique
+function fieldHtml([k,l,ty,req,opts,ph],v){const r=req?' required':'';const val=v==null?'':v;
+  if(ty==='area')return `<label>${l}<textarea name="${k}"${r}>${esc(val)}</textarea></label>`;
+  if(ty==='sel')return `<label>${l}<select name="${k}">${opts.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+  if(ty==='chk')return `<label class="chk"><input type="checkbox" name="${k}"${val?' checked':''}>${l}</label>`;
+  if(ty==='dt')return `<label>${l}<input type="datetime-local" name="${k}" value="${val?toLocal(val):''}"${r}></label>`;
+  return `<label>${l}<input name="${k}" type="${ty==='num'?'number':'text'}" value="${esc(val)}"${ph?` placeholder="${esc(ph)}"`:''}${r}></label>`}
+function readForm(f,fields){const o={};fields.forEach(([k,,ty])=>{const el=f.elements[k];o[k]=ty==='chk'?el.checked:ty==='num'?(+el.value||0):ty==='dt'?new Date(el.value).toISOString():el.value.trim()});return o}
+async function crud(s,editId){
+  const {data,error}=await sb.from(s.table).select('*').order(s.order[0],{ascending:s.order[1]});if(error)return err(error);
+  const ed=editId?data.find(x=>x.id===editId):null;
+  app.innerHTML=`<h2 class="big">${s.t}</h2><p class="sub">${s.sub}</p><div class="grid"><form class="card" id="cf"><h3 style="font-family:Saira,sans-serif">${ed?'Modifier':'Ajouter'}</h3>${s.f.map(f=>fieldHtml(f,ed?ed[f[0]]:(f[2]==='num'?data.length+1:undefined))).join('')}
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit">${ed?'Enregistrer':'Ajouter'}</button>${ed?'<button class="btn o" type="button" id="cancel">Annuler</button>':''}</div></form>
+  <div class="list">${data.length?data.map(x=>{const [a,b,c]=s.show(x);return `<div class="item"><div><b>${esc(a)}</b>${b?`<p>${esc(b)}</p>`:''}<small>${esc(c)}</small></div><div class="acts"><button class="btn o s" data-e="${x.id}">Modifier</button><button class="btn r s" data-d="${x.id}">Supprimer</button></div></div>`}).join(''):'<p class="empty">Rien pour l’instant.</p>'}</div></div>`;
+  $('cf').onsubmit=async e=>{e.preventDefault();const o=readForm(e.target,s.f);const r=ed?await sb.from(s.table).update(o).eq('id',ed.id):await sb.from(s.table).insert(o);if(r.error)return err(r.error);toast(ed?'Modifié':'Ajouté');crud(s)};
+  if(ed)$('cancel').onclick=()=>crud(s);
+  app.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{crud(s,b.dataset.e);scrollTo(0,0)});
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer définitivement ?'))return;const r=await sb.from(s.table).delete().eq('id',b.dataset.d);if(r.error)return err(r.error);toast('Supprimé');crud(s)})}
+
+// idées
+let ideeF='attente';
+async function idees(){
+  const {data,error}=await sb.from('idees').select('*').eq('statut',ideeF).order('created_at',{ascending:false});if(error)return err(error);
+  app.innerHTML=`<h2 class="big">Boîte à idées</h2><p class="sub">Les idées envoyées depuis le site arrivent ici. Publie celles que le bureau retient : tout le monde pourra voter pour elles.</p>
+  <div class="seg">${[['attente','À valider'],['publiee','Publiées'],['refusee','Refusées']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===ideeF}">${l}</button>`).join('')}</div>
+  <div class="list">${data.length?data.map(x=>`<div class="item"><div><p style="color:var(--ink);font-size:16px;margin:0">${esc(x.texte)}</p><small>${esc(x.categorie)} · ${x.prenom?esc(x.prenom):'anonyme'} · ${fmt(x.created_at)}</small></div><div class="acts">
+  ${ideeF!=='publiee'?`<button class="btn g s" data-s="publiee" data-id="${x.id}">Publier</button>`:`<button class="btn o s" data-s="attente" data-id="${x.id}">Dépublier</button>`}
+  ${ideeF==='attente'?`<button class="btn o s" data-s="refusee" data-id="${x.id}">Refuser</button>`:''}<button class="btn r s" data-d="${x.id}">Supprimer</button></div></div>`).join(''):'<p class="empty">Aucune idée ici.</p>'}</div>`;
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ideeF=b.dataset.f;idees()});
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const r=await sb.from('idees').update({statut:b.dataset.s}).eq('id',b.dataset.id);if(r.error)return err(r.error);toast(b.dataset.s==='publiee'?'Idée publiée sur le site':'Fait');idees();badge()});
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer cette idée et ses votes ?'))return;const r=await sb.from('idees').delete().eq('id',b.dataset.d);if(r.error)return err(r.error);idees();badge()})}
+
+// sondages
+async function sondages(){
+  const [{data,error},{data:v}]=await Promise.all([sb.from('sondages').select('*').order('created_at',{ascending:false}),sb.from('sondage_votes').select('sondage_id,choix')]);if(error)return err(error);
+  app.innerHTML=`<h2 class="big">Sondage du jour</h2><p class="sub">Le sondage actif le plus récent s’affiche sur l’accueil, avec les résultats en direct.</p><div class="grid">
+  <form class="card" id="sf"><h3 style="font-family:Saira,sans-serif">Nouveau sondage</h3><label>Question<input name="q" maxlength="200" required placeholder="Ex. Quelle couleur pour les sweats ?"></label><label>Réponses (une par ligne, 2 à 6)<textarea name="o" required placeholder="Bleu marine&#10;Blanc&#10;Gris"></textarea></label><button class="btn" type="submit">Publier sur l’accueil</button></form>
+  <div class="list">${data.length?data.map(s=>{const c=s.options.map((_,i)=>(v||[]).filter(x=>x.sondage_id===s.id&&x.choix===i+1).length),t=c.reduce((a,b)=>a+b,0);
+   return `<div class="item"><div><b>${esc(s.question)}<span class="tag ${s.actif?'on':''}">${s.actif?'En ligne':'Archivé'}</span></b>${s.options.map((o,i)=>`<small style="display:block;margin-top:8px">${esc(o)} · ${c[i]} (${t?Math.round(c[i]*100/t):0} %)</small><div class="bar"><i style="width:${t?c[i]*100/t:0}%"></i></div>`).join('')}<small style="display:block;margin-top:8px">${t} vote${t>1?'s':''}</small></div>
+   <div class="acts"><button class="btn o s" data-a="${s.id}" data-v="${!s.actif}">${s.actif?'Archiver':'Remettre en ligne'}</button><button class="btn r s" data-d="${s.id}">Supprimer</button></div></div>`}).join(''):'<p class="empty">Aucun sondage.</p>'}</div></div>`;
+  $('sf').onsubmit=async e=>{e.preventDefault();const o=e.target.o.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);if(o.length<2)return toast('Mets au moins 2 réponses');
+    let r=await sb.from('sondages').update({actif:false}).eq('actif',true);if(r.error)return err(r.error);r=await sb.from('sondages').insert({question:e.target.q.value.trim(),options:o});if(r.error)return err(r.error);toast('Sondage en ligne');sondages()};
+  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const on=b.dataset.v==='true';if(on){const r0=await sb.from('sondages').update({actif:false}).eq('actif',true);if(r0.error)return err(r0.error)}const r=await sb.from('sondages').update({actif:on}).eq('id',b.dataset.a);if(r.error)return err(r.error);sondages()});
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer ce sondage et ses votes ?'))return;const r=await sb.from('sondages').delete().eq('id',b.dataset.d);if(r.error)return err(r.error);sondages()})}
+
+// jeu
+async function jeu(){const {data,error}=await sb.rpc('classement');if(error)return err(error);
+  app.innerHTML=`<h2 class="big">Flappy Cygne</h2><p class="sub">Le jeu caché du site : 5 clics rapides sur le logo en haut (ou le code Konami sur ordinateur), ou le lien pigiercrew.fr/#flappy.</p>
+  <div class="grid"><div class="card"><h3 style="font-family:Saira,sans-serif;margin-bottom:12px">Top 10</h3>${data.length?'<ol style="margin:0;padding-left:20px">'+data.map(x=>`<li>${esc(x.pseudo)} · <b>${x.score}</b></li>`).join('')+'</ol>':'<p class="empty">Aucun score.</p>'}</div>
+  <div class="card"><h3 style="font-family:Saira,sans-serif;margin-bottom:8px">Nouvelle saison</h3><p class="sub">Efface tous les scores, par exemple avant un tournoi.</p><button class="btn r" id="rs">Réinitialiser le classement</button></div></div>`;
+  $('rs').onclick=async()=>{if(!confirm('Effacer tous les scores ?'))return;const r=await sb.from('scores').delete().neq('device','');if(r.error)return err(r.error);toast('Classement remis à zéro');jeu()}}
+
+// équipe
+async function equipe(){const {data,error}=await sb.from('admins').select('*').order('created_at');if(error)return err(error);
+  const me=(await sb.auth.getUser()).data.user.email;
+  app.innerHTML=`<h2 class="big">Équipe</h2><p class="sub">Les adresses qui ont accès à cet espace. Une fois ajoutée, la personne clique sur « Créer mon accès » avec cette adresse.</p><div class="grid">
+  <form class="card" id="af"><label>E-mail à autoriser<input name="e" type="email" required></label><button class="btn" type="submit">Autoriser</button></form>
+  <div class="list">${data.map(x=>`<div class="item"><div><b>${esc(x.email)}</b><small>${x.email===me?'C’est toi':'Ajouté le '+fmt(x.created_at)}</small></div><div class="acts">${x.email!==me?`<button class="btn r s" data-d="${esc(x.email)}">Retirer</button>`:''}</div></div>`).join('')}</div></div>`;
+  $('af').onsubmit=async e=>{e.preventDefault();const r=await sb.from('admins').insert({email:e.target.e.value.trim().toLowerCase()});if(r.error)return err(r.error.code==='23505'?{message:'déjà autorisée'}:r.error);toast('Adresse autorisée');equipe()};
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Retirer l’accès de '+b.dataset.d+' ?'))return;const r=await sb.from('admins').delete().eq('email',b.dataset.d);if(r.error)return err(r.error);equipe()})}
+
+setTimeout(start,0);
+}
+</script>
+</body>
+</html>

@@ -2,7 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A4067">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pigier Crew">
 <title>Pigier Crew · BDE de Pigier Valenciennes</title>
 <link rel="icon" type="image/svg+xml" href="logo-bleu.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
@@ -95,6 +101,39 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border
 <div><h1 class="big">Le BDE de<span>Pigier Valenciennes</span></h1><p>Le Crew fait vivre le campus, entre deux semaines en entreprise.</p><div class="cta"><a class="btn wh" href="#contact">Rejoindre le Crew</a><a class="btn ol" href="#projets">Nos projets</a></div></div>
 <div class="crest"><img src="logo-blanc.svg" alt="Logo Pigier Crew, le cygne de Valenciennes"></div>
 </div></section>
+<style>
+.pulse{background:var(--alt)}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding-block:clamp(40px,6vw,72px)}
+.pg>div{padding:8px 32px 8px 0}
+.pg>div+div{border-left:1px solid var(--line);padding:8px 0 8px 32px}
+@media(max-width:800px){.pg{grid-template-columns:1fr}.pg>div{padding:0 0 32px}.pg>div+div{border-left:0;border-top:1px solid var(--line);padding:32px 0 0}}
+.cd h3{font-size:clamp(32px,4.4vw,50px);color:var(--head)}
+.cdn{display:flex;gap:10px;margin:20px 0 14px}
+.cdn div{flex:1;max-width:96px;background:var(--navy);color:#fff;border-radius:4px;text-align:center;padding:10px 4px 8px}
+.cdn b{display:block;font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+.cdn span{font-size:12px;font-weight:700;color:var(--sky);text-transform:uppercase;letter-spacing:.06em}
+.cdn.off div{background:var(--line);color:var(--mut)}.cdn.off span{color:var(--mut)}
+#cdL{color:var(--mut);font-weight:500}
+.lab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2FB36B;margin-left:8px;vertical-align:1px;animation:pu 2s infinite;box-shadow:0 0 0 0 rgba(47,179,107,.5)}
+.poll h3{font-family:Saira,sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,28px);line-height:1.2;color:var(--head);margin-bottom:18px}
+.po{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;margin-bottom:10px;padding:0 16px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);cursor:pointer;overflow:hidden;text-align:left;transition:border-color .15s,transform .1s}
+.po:hover{border-color:var(--rule)}.po:active{transform:scale(.98)}
+.po i{position:absolute;inset:0 auto 0 0;width:0;background:var(--sky);opacity:.35;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.po b,.po em{position:relative;font-style:normal}
+.po b{font-family:Saira,sans-serif;font-weight:700}
+.po em{font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.po[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.po[aria-pressed=true] i{opacity:.6}
+.po[aria-pressed=true] b::after{content:" ✓";color:var(--navy)}
+:root[data-theme=dark] .po[aria-pressed=true] b::after{color:var(--sky)}
+#pollN{color:var(--mut);font-size:14px}
+</style>
+<section class="pulse"><div class="w pg">
+<div class="cd"><p class="lab">Prochain événement</p><h3 class="big" id="cdT">Bientôt annoncé</h3>
+<div class="cdn off" id="cdN"><div><b>--</b><span>jours</span></div><div><b>--</b><span>heures</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>sec</span></div></div>
+<p id="cdL">Le bureau prépare la suite. Reste branché !</p></div>
+<div class="poll" id="poll"><p class="lab">Sondage du jour<span class="dot" aria-hidden="true"></span></p><h3 id="pollQ">Chargement…</h3><div id="pollO" role="group"></div><p id="pollN" role="status"></p></div>
+</div></section>
 <section class="sec"><div class="w">
 <div class="duo"><div><h3 class="big">Pigier</h3><p>On reprend les codes de l'école : le bleu profond, le blanc et des lettres géométriques. Le Crew fait partie de Pigier et ça se voit.</p></div><div><h3 class="big">Valenciennes</h3><p>Le cygne, emblème de la ville, est notre symbole. Le Crew est fier de sa ville et de son campus.</p></div></div>
 </div></section>
@@ -118,13 +157,18 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border
 .rows .d{font-family:Saira,sans-serif;font-weight:700;color:var(--mut)}
 .rows b{font-size:clamp(28px,3.5vw,40px);color:var(--head);display:block}
 .rows p{color:var(--mut);margin-top:8px}
-.st{font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 10px;color:var(--mut);white-space:nowrap}
+.rx{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rx button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:none;cursor:pointer;font-weight:700;font-size:15px;transition:border-color .15s,transform .1s}
+.rx button:hover{border-color:var(--rule)}.rx button:active{transform:scale(.92)}
+.rx button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.rx button.pop span{animation:bm .35s}
+.st{justify-self:start;font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 10px;color:var(--mut);white-space:nowrap}
 @media(max-width:700px){.rows>div{grid-template-columns:1fr;gap:8px}}
 </style>
 <div data-tab="actus" hidden>
 <section class="ph"><div class="w"><h2 class="big">Actualités</h2><p>Annonces, retours sur les événements et photos : toute la vie du Crew au même endroit.</p></div></section>
 <section class="sec"><div class="w">
-<div class="rows"><div><span class="d">Bientôt</span><div><b class="big">Les premières actus arrivent</b><p>Le bureau se met en place. En attendant, suis le Crew sur Instagram : @pigiercrew.</p></div><span class="st">À venir</span></div></div>
+<div class="rows" id="actus"><div><span class="d">Bientôt</span><div><b class="big">Les premières actus arrivent</b><p>Le bureau se met en place. En attendant, suis le Crew sur Instagram : @pigiercrew.</p></div><span class="st">À venir</span></div></div>
 </div></section>
 </div>
 
@@ -201,11 +245,11 @@ dialog.pf[open]{animation:rise .4s cubic-bezier(.2,.8,.2,1)}
 </style>
 <div data-tab="membres" hidden>
 <dialog class="pf" id="pf" aria-labelledby="pfName"><div class="pfg"><div class="pfi" id="pfImg"></div><div class="pfb"><span class="pl" id="pfPole"></span><h3 id="pfName"></h3><div class="rl" id="pfRole"></div><p id="pfTxt"></p><div class="nav3"><div style="display:flex;gap:8px"><button type="button" id="pfPrev" aria-label="Membre précédent">←</button><button type="button" id="pfNext" aria-label="Membre suivant">→</button></div><button type="button" class="x" id="pfClose">Fermer</button></div></div></div></dialog>
-<section class="ph"><div class="w"><h2 class="big">Nos membres</h2><p>Les 17 étudiants qui font tourner le Crew, réunis autour du cygne. Survole ou touche un portrait pour découvrir qui fait quoi.</p></div></section>
+<section class="ph"><div class="w"><h2 class="big">Nos membres</h2><p>Les <span id="mCount2">17</span> étudiants qui font tourner le Crew, réunis autour du cygne. Survole ou touche un portrait pour découvrir qui fait quoi.</p></div></section>
 <section class="sec"><div class="w"><div class="filters" id="filters" role="group" aria-label="Filtrer par pôle"></div><div class="orbit"><div class="stage" id="stage"><svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" stroke="#8DB8E8" stroke-width=".6" opacity=".7"/><circle cx="50" cy="50" r="27" stroke="#fff" stroke-width=".4" opacity=".35"/></svg><div class="ring r1" id="r1"></div><div class="ring r2" id="r2"></div>
-<div class="core"><div class="lg"><img src="logo-blanc.svg" alt="Pigier Crew"><span>17 membres</span></div><div class="who" aria-live="polite"><div class="ph4" id="whoImg"></div><b id="whoName"></b><span id="whoRole"></span><button type="button" id="whoMore">Voir la fiche</button></div></div></div>
+<div class="core"><div class="lg"><img src="logo-blanc.svg" alt="Pigier Crew"><span id="mCount">17 membres</span></div><div class="who" aria-live="polite"><div class="ph4" id="whoImg"></div><b id="whoName"></b><span id="whoRole"></span><button type="button" id="whoMore">Voir la fiche</button></div></div></div>
 <div class="lgd"><span><i></i>Bureau</span><span><i class="o"></i>Pôles</span></div></div>
-<p class="note">Noms et photos pour l'exemple : à remplacer par ceux des membres.</p></div></section>
+<p class="note" id="mNote">Noms et photos pour l'exemple : à remplacer par ceux des membres.</p></div></section>
 </div>
 
 <style>
@@ -223,7 +267,7 @@ dialog.pf[open]{animation:rise .4s cubic-bezier(.2,.8,.2,1)}
 </style>
 <div data-tab="bons-plans" hidden>
 <section class="ph"><div class="w"><h2 class="big">Bons plans</h2><p>Des réductions chez nos partenaires, réservées aux membres du Crew.</p></div></section>
-<section class="sec"><div class="w"><div class="deals" id="deals"></div><p class="note">Exemples de présentation : les vraies offres arriveront avec les premiers partenaires.</p></div></section>
+<section class="sec"><div class="w"><div class="deals" id="deals"></div><p class="note" id="dNote">Exemples de présentation : les vraies offres arriveront avec les premiers partenaires.</p></div></section>
 </div>
 
 <style>
@@ -343,6 +387,60 @@ textarea{min-height:140px;resize:vertical}
 </main>
 
 <style>
+.fg{position:fixed;inset:0;z-index:95;background:rgba(15,34,56,.92);display:grid;place-items:center;touch-action:none;-webkit-user-select:none;user-select:none}
+.fg[hidden]{display:none}
+.fgc{position:relative;height:min(92vh,92dvh,720px);aspect-ratio:9/16;max-width:96vw}
+.fgc canvas{width:100%;height:100%;display:block;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.fgx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(15,34,56,.75);color:#fff;font-size:22px;cursor:pointer}
+.fgp{position:absolute;inset:auto 14px 14px;background:#fff;color:#0F2238;border-radius:6px;padding:18px;display:grid;gap:12px;max-height:72%;overflow:auto}
+.fgp[hidden]{display:none}
+.fgp h3{font-family:"Saira Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:34px;color:#1A4067}
+.fgp form{display:flex;gap:8px}
+.fgp input{flex:1;min-height:46px;border:1.5px solid #D5DFEB;border-radius:4px;padding:0 12px;background:#fff;color:#0F2238}
+.fgp .btn{min-height:46px;padding:0 16px}
+.fgp ol{margin:0;padding:0;list-style:none;font-size:15px}
+.fgp li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #E6ECF3}
+.fgp li.me{font-weight:700;color:#1A4067}
+.fgp li b{font-variant-numeric:tabular-nums}
+.fgp small{color:#55657A}
+.bn,.sheet{display:none}
+@media(max-width:760px){
+.tabs{display:none}.hb{min-height:64px}.hb img{height:40px}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.bn{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px rgba(15,34,56,.06)}
+.bn a,.bn button{display:grid;justify-items:center;gap:2px;padding:9px 0 7px;border:0;background:none;text-decoration:none;color:var(--mut);font-size:11px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.bn [aria-current=page]{color:var(--navy)}:root[data-theme=dark] .bn [aria-current=page]{color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bn [aria-current=page]{color:var(--sky)}}
+.bn [aria-current=page] svg{transform:translateY(-2px)}
+.sheet{display:block;position:fixed;inset:0;z-index:30;background:rgba(15,34,56,.45)}
+.sheet[hidden]{display:none}
+.sheet>div{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:14px 14px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));animation:su .25s ease}
+.sheet i.grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.sheet a,.sheet button.it2{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;border:0;border-bottom:1px solid var(--line);background:none;text-decoration:none;font-family:Saira,sans-serif;font-weight:700;font-size:19px;color:var(--head);cursor:pointer;text-align:left}
+.sheet small{display:block;color:var(--mut);font-size:13px;padding-top:12px}
+@keyframes su{from{transform:translateY(100%)}}
+[data-tab].in-l{animation:inl .28s ease}[data-tab].in-r{animation:inr .28s ease}
+@keyframes inl{from{opacity:.4;transform:translateX(-28px)}}@keyframes inr{from{opacity:.4;transform:translateX(28px)}}
+}
+</style>
+<div class="fg" id="fg" hidden role="dialog" aria-label="Flappy Cygne"><div class="fgc"><canvas id="fgCv" width="360" height="640"></canvas><button class="fgx" type="button" id="fgX" aria-label="Fermer le jeu">×</button>
+<div class="fgp" id="fgP" hidden><h3 id="fgT">Flappy Cygne</h3><p id="fgS"></p>
+<form id="fgF"><input id="fgN" maxlength="16" placeholder="Ton pseudo" aria-label="Ton pseudo" autocomplete="nickname"><button class="btn f" type="submit">Enregistrer</button></form>
+<button class="btn f" type="button" id="fgR" style="justify-content:center">Rejouer</button>
+<div><p class="lab" style="margin-bottom:4px;color:#55657A">Classement du Crew</p><ol id="fgL"></ol></div></div></div></div>
+<nav class="bn" id="bn" aria-label="Navigation">
+<a href="#accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+<a href="#actus"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>Actus</a>
+<a href="#membres"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.3c2 .8 3.5 2.8 3.5 5.7"/></svg>Membres</a>
+<a href="#idees"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Idées</a>
+<button type="button" id="bnMore" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>Plus</button>
+</nav>
+<div class="sheet" id="sheet" hidden><div role="dialog" aria-label="Plus de pages"><i class="grab"></i>
+<a href="#projets">Nos projets<span>→</span></a><a href="#bons-plans">Bons plans<span>→</span></a><a href="#partenaires">Partenaires<span>→</span></a><a href="#contact">Contact<span>→</span></a>
+<button type="button" class="it2" id="inst" hidden>Installer l'appli<span>＋</span></button><small id="iosTip" hidden>Sur iPhone : touche Partager, puis « Sur l'écran d'accueil » pour installer l'appli du Crew.</small></div></div>
+
+<style>
 .egg{position:fixed;left:0;right:0;bottom:0;height:140px;z-index:90;pointer-events:none;overflow:hidden}
 .egg .wave{position:absolute;left:0;bottom:0;width:200%;height:60px;animation:wv 4s linear}
 .egg .sw{position:absolute;bottom:34px;left:-140px;width:110px;animation:swim 4.6s cubic-bezier(.4,0,.6,1) forwards}
@@ -360,15 +458,22 @@ footer{background:#0F2238;color:#9FB0C4;padding-block:40px;font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 footer img{height:48px;width:auto}
 </style>
-<footer><div class="w"><img src="logo-blanc.svg" alt="Pigier Crew"><span>Pigier Crew · BDE de Pigier Valenciennes · Association étudiante</span><span>© 2026 Pigier Crew</span></div></footer>
+<footer><div class="w"><img src="logo-blanc.svg" alt="Pigier Crew"><span>Pigier Crew · BDE de Pigier Valenciennes · Association étudiante</span><span>© 2026 Pigier Crew · <a href="admin.html" style="color:inherit">Espace bureau</a></span></div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
+const SB='https://mihhtsaznkozailfbayo.supabase.co',SBK='sb_publishable_xzh_1X1GvHYXAU8iuvl-Gw_RpcemMZi',SBH={apikey:SBK,'Content-Type':'application/json'};
+const q=p=>fetch(SB+'/rest/v1/'+p,{headers:SBH}).then(r=>r.ok?r.json():Promise.reject(r));
+const rpc=(f,b)=>fetch(SB+'/rest/v1/rpc/'+f,{method:'POST',headers:SBH,body:JSON.stringify(b||{})}).then(async r=>{if(!r.ok)throw r;const t=await r.text();return t?JSON.parse(t):null});
+const DEV=(()=>{const g=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).replace(/-/g,'');try{let d=localStorage.getItem('crewDev');if(!d||d.length<16){d=g();localStorage.setItem('crewDev',d)}return d}catch(e){return g()}})();
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T=[['accueil','Accueil'],['actus','Actualités'],['projets','Nos projets'],['membres','Nos membres'],['bons-plans','Bons plans'],['idees','Boîte à idées'],['partenaires','Partenaires'],['contact','Contact']];
 $('tabs').innerHTML=T.map(t=>`<a href="#${t[0]}">${t[1]}</a>`).join('');
-const show=()=>{const h=location.hash.slice(1);const t=T.some(x=>x[0]===h)?h:'accueil';
-document.querySelectorAll('[data-tab]').forEach(el=>el.hidden=el.dataset.tab!==t);
+let cur0='',sw=0;const show=()=>{const h=location.hash.slice(1);if(h==='flappy'&&window.crewGame){history.replaceState(null,'',location.pathname+'#accueil');crewGame()}const t=T.some(x=>x[0]===h)?h:'accueil';
+document.querySelectorAll('[data-tab]').forEach(el=>{el.hidden=el.dataset.tab!==t;el.classList.remove('in-l','in-r');if(!el.hidden&&sw)el.classList.add(sw>0?'in-r':'in-l')});sw=0;
+document.querySelectorAll('#bn a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t?'page':'false'));const bm=document.getElementById('bnMore');if(bm)bm.setAttribute('aria-current',['projets','bons-plans','partenaires','contact'].includes(t)?'page':'false');const sh=document.getElementById('sheet');if(sh)sh.hidden=true;
+if(cur0!==t){cur0=t;window.crewRefresh&&crewRefresh(t)}
 document.querySelectorAll('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+t;a.setAttribute('aria-current',on?'page':'false');if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
 window.scrollTo(0,0)};
 addEventListener('hashchange',show);show();
@@ -376,7 +481,9 @@ addEventListener('hashchange',show);show();
 const idx=[['actus','Actualités','Annonces, retours sur les événements et photos.'],['projets','Nos projets','Le programme de l\'année, annoncé dès sa validation.'],['membres','Nos membres','Les étudiants qui font tourner le Crew.'],['bons-plans','Bons plans','Des réductions chez nos partenaires.'],['partenaires','Partenaires','Soutenir le Crew et se faire connaître.']];
 $('idx').innerHTML=idx.map(i=>`<a href="#${i[0]}"><b class="big">${i[1]}</b><span>${i[2]}</span><i aria-hidden="true">→</i></a>`).join('');
 
-$('proj').innerHTML=['Projet à venir','Projet à venir','Projet à venir'].map(p=>`<div><span class="d">Date à venir</span><div><b class="big">${p}</b><p>Présenté ici après validation par le bureau.</p></div><span class="st">En préparation</span></div>`).join('');
+const projRow=p=>`<div><span class="d">${esc(p.date_txt)}</span><div><b class="big">${esc(p.titre)}</b><p>${esc(p.texte)}</p></div><span class="st">${esc(p.statut)}</span></div>`;
+const projDefault=[1,2,3].map(()=>({titre:'Projet à venir',texte:'Présenté ici après validation par le bureau.',date_txt:'Date à venir',statut:'En préparation'}));
+$('proj').innerHTML=projDefault.map(projRow).join('');
 
 const sil='<svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 110c0-26 19-42 42-42s42 16 42 42z"/></svg>';
 const M=[
@@ -397,36 +504,40 @@ const M=[
 ['Vie du campus','CAM','Responsable vie du campus','Fait vivre le quotidien à Pigier entre deux événements.'],
 ['Vie du campus','CAM','Pôle vie du campus','Accueil des nouveaux et parrainage.'],
 ['Vie du campus','CAM','Pôle vie du campus','Actions solidaires et entraide.']];
-const deck=M.map((m,i)=>({pole:m[0],role:m[2],txt:m[3],name:'Prénom Nom',photo:''}));
+let deck=M.map((m,i)=>({pole:m[0],role:m[2],txt:m[3],name:'Prénom Nom',photo:''}));
 const poles=['Bureau','Communication','Événements','Partenariats','Vie du campus'];
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic=d=>d.photo?`<img src="${esc(d.photo)}" alt="">`:sil;
-$('filters').innerHTML=['Tous',...poles].map((p,i)=>`<button type="button" aria-pressed="${i===0}" data-p="${p}">${p}<span>${p==='Tous'?deck.length:deck.filter(d=>d.pole===p).length}</span></button>`).join('');
 const stage=$('stage');let sel=-1,hideT=0;
 const place=(box,list,r,size)=>{box.innerHTML=list.map(([d,i],k)=>`<div class="slot" style="--a:${(360/list.length)*k-90}deg;--r:${r};--s:${size}"><div class="av2"><button type="button" data-i="${i}" aria-label="${esc(d.name)}, ${esc(d.role)}">${pic(d)}</button></div></div>`).join('')};
+function buildM(){$('filters').innerHTML=['Tous',...poles].map((p,i)=>`<button type="button" aria-pressed="${i===0}" data-p="${p}">${p}<span>${p==='Tous'?deck.length:deck.filter(d=>d.pole===p).length}</span></button>`).join('');
 const mi=deck.map((d,i)=>[d,i]);
 place($('r2'),mi.filter(x=>x[0].pole==='Bureau'),'calc(var(--R)*.27)','15%');
 place($('r1'),mi.filter(x=>x[0].pole!=='Bureau'),'calc(var(--R)*.42)','12%');
+$('mCount').textContent=deck.length+' membres';$('mCount2').textContent=deck.length;$('mNote').hidden=!deck.some(d=>d.name==='Prénom Nom')}
+buildM();
 const sro=new ResizeObserver(()=>stage.style.setProperty('--R',stage.clientWidth+'px'));sro.observe(stage);
+const pf=$('pf');let cur=0;
+function openPf(i){if(!deck.length)return;cur=(i+deck.length)%deck.length;const d=deck[cur];$('pfImg').innerHTML=pic(d);$('pfPole').textContent=d.pole;$('pfName').textContent=d.name;$('pfRole').textContent=d.role;$('pfTxt').textContent=d.txt;if(!pf.open){if(pf.showModal)pf.showModal();else pf.setAttribute('open','')}}
 const pick=i=>{clearTimeout(hideT);sel=i;const d=deck[i];$('whoImg').innerHTML=pic(d);$('whoName').textContent=d.name;$('whoRole').textContent=d.role;stage.classList.add('show','hold');stage.querySelectorAll('.av2 button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))};
 const hide=()=>{hideT=setTimeout(()=>{stage.classList.remove('show','hold');stage.querySelectorAll('.av2 button.on').forEach(b=>b.classList.remove('on'));sel=-1},250)};
 stage.addEventListener('pointerover',e=>{const b=e.target.closest('.av2 button');if(b&&e.pointerType==='mouse')pick(+b.dataset.i)});
 stage.addEventListener('pointerout',e=>{const b=e.target.closest('.av2 button');if(b&&e.pointerType==='mouse'&&!b.contains(e.relatedTarget))hide()});
 stage.addEventListener('focusin',e=>{const b=e.target.closest('.av2 button');if(b)pick(+b.dataset.i)});
-stage.addEventListener('click',e=>{const b=e.target.closest('.av2 button');if(!b)return;const i=+b.dataset.i;if(sel===i&&stage.classList.contains('show'))open(i);else pick(i)});
-$('whoMore').addEventListener('click',()=>{if(sel>=0)open(sel)});
+stage.addEventListener('click',e=>{const b=e.target.closest('.av2 button');if(!b)return;const i=+b.dataset.i;if(sel===i&&stage.classList.contains('show'))openPf(i);else pick(i)});
+$('whoMore').addEventListener('click',()=>{if(sel>=0)openPf(sel)});
 $('stage').querySelector('.core').addEventListener('pointerenter',()=>clearTimeout(hideT));
 $('stage').querySelector('.core').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
 document.addEventListener('click',e=>{if(!e.target.closest('#stage')&&!e.target.closest('#pf'))hide()});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const p=b.dataset.p;stage.querySelectorAll('.av2 button').forEach(x=>x.classList.toggle('dim',p!=='Tous'&&deck[+x.dataset.i].pole!==p))});
-$('pfPrev').addEventListener('click',()=>open(cur-1));$('pfNext').addEventListener('click',()=>open(cur+1));
+$('pfPrev').addEventListener('click',()=>openPf(cur-1));$('pfNext').addEventListener('click',()=>openPf(cur+1));
 $('pfClose').addEventListener('click',()=>pf.close?pf.close():pf.removeAttribute('open'));
-pf.addEventListener('click',e=>{if(e.target===pf)pf.close()});
-pf.addEventListener('keydown',e=>{if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
+pf.addEventListener('click',e=>{if(e.target===pf&&pf.close)pf.close()});
+pf.addEventListener('keydown',e=>{if(e.key==='ArrowRight')openPf(cur+1);if(e.key==='ArrowLeft')openPf(cur-1)});
 
 
 const deals=[['-10 %','Restaurant','Sur l\'addition, le midi en semaine','CREW10'],['1 offert','Café','Une boisson offerte pour une achetée','CREWCAFE'],['-15 %','Boutique','Sur tout le magasin','CREW15']];
-$('deals').innerHTML=deals.map(d=>`<div class="dl"><div class="tp"><b class="big">${d[0]}</b><span>Exemple</span></div><div class="bt"><b>${d[1]}</b><span>${d[2]}</span><button class="rv" type="button" aria-expanded="false" data-c="${d[3]}">Afficher le code</button></div></div>`).join('');
+const dealRow=d=>`<div class="dl"><div class="tp"><b class="big">${esc(d.valeur)}</b><span>${d.exemple?'Exemple':'Partenaire'}</span></div><div class="bt"><b>${esc(d.partenaire)}</b><span>${esc(d.detail)}</span>${d.code?`<button class="rv" type="button" aria-expanded="false" data-c="${esc(d.code)}">Afficher le code</button>`:''}</div></div>`;
+$('deals').innerHTML=deals.map(d=>dealRow({valeur:d[0],partenaire:d[1],detail:d[2],code:d[3],exemple:true})).join('');
 $('deals').addEventListener('click',e=>{const b=e.target.closest('.rv');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.textContent=on?'Code '+b.dataset.c+' · sur présentation de la carte':'Afficher le code'});
 
 const cats=['Événement','Sortie ou voyage','Action solidaire','Vie du campus','Autre'];
@@ -435,7 +546,7 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('idee').addEventListener('input',e=>$('cnt').textContent=e.target.value.length+' / 400');
 $('anon').addEventListener('change',e=>{$('plab').hidden=e.target.checked});
 
-let db=null,uid=null,mine=new Set(),counts={},ideas=new Map(),busy=false,canWrite=true;
+let mine=new Set(),counts={},ideas=new Map(),busy=false;
 const cat=()=>{const b=$('chips').querySelector('[aria-pressed=true]');return b?b.textContent:'Autre'};
 const W3F_KEY='';// Clé Web3Forms liée à contact@pigiercrew.fr, à coller ici avant la mise en ligne
 async function sendMail(subject,fields){if(!W3F_KEY)throw{demo:true};
@@ -445,10 +556,11 @@ const DEMO='L’envoi par le site arrive très bientôt. En attendant, écris-no
 const FAIL='L’envoi a échoué. Réessaie dans un instant ou écris directement à contact@pigiercrew.fr.';
 $('fi').addEventListener('submit',async e=>{e.preventDefault();const t=$('idee').value.trim();if(!t){$('idee').focus();return}
 if($('fi').querySelector('[name=botcheck]').checked)return;
-const anon=$('anon').checked;const p=anon?'Anonyme':($('prenom').value.trim().slice(0,40)||'Non précisé');
+const anon=$('anon').checked;const pr=anon?'':$('prenom').value.trim().slice(0,40);const p=anon?'Anonyme':(pr||'Non précisé');
 const btn=$('fi').querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Envoi…';
-try{await sendMail('Nouvelle idée : '+cat(),{'Idée':t.slice(0,400),'Catégorie':cat(),'Proposée par':p});$('doneTxt').textContent='Ton idée a bien été envoyée au bureau. Si elle est retenue, elle apparaîtra dans la liste des idées du campus.'}
-catch(err){if(!err||!err.demo){$('fiErr').textContent=FAIL;$('fiErr').hidden=false;btn.disabled=false;btn.textContent='Envoyer mon idée';return}$('doneTxt').textContent=DEMO}
+const r=await Promise.allSettled([rpc('envoyer_idee',{p_texte:t.slice(0,400),p_categorie:cat(),p_prenom:pr}),sendMail('Nouvelle idée : '+cat(),{'Idée':t.slice(0,400),'Catégorie':cat(),'Proposée par':p})]);
+if(r[0].status!=='fulfilled'&&r[1].status!=='fulfilled'){$('fiErr').textContent=FAIL;$('fiErr').hidden=false;btn.disabled=false;btn.textContent='Envoyer mon idée';return}
+$('doneTxt').textContent='Ton idée a bien été envoyée au bureau. Si elle est retenue, elle apparaîtra dans la liste des idées du campus.';
 btn.disabled=false;btn.textContent='Envoyer mon idée';$('fiErr').hidden=true;$('fiBody').style.display='none';$('done').classList.add('on')});
 const up='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
 const meta=d=>[d.cat,d.prenom?'proposée par '+d.prenom:'anonyme'].filter(Boolean).join(' · ');
@@ -465,27 +577,22 @@ list.forEach(id=>{let el=box.querySelector('.it[data-id="'+CSS.escape(id)+'"]');
 if(!el){el=row(id,d)}else{el.querySelector('p').textContent=String(d.texte||'')}
 const b=el.querySelector('.vb');const n=counts[id]||0;const bn=b.querySelector('b');
 if(bn.textContent!==String(n)){bn.textContent=n;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
-b.setAttribute('aria-pressed',mine.has(id));b.disabled=!uid||!canWrite;b.setAttribute('aria-label',(mine.has(id)?'Retirer mon vote':'Voter pour cette idée')+', '+n+' vote'+(n>1?'s':''));
+b.setAttribute('aria-pressed',mine.has(id));b.disabled=false;b.setAttribute('aria-label',(mine.has(id)?'Retirer mon vote':'Voter pour cette idée')+', '+n+' vote'+(n>1?'s':''));
 const sm=el.querySelector('small');sm.textContent=meta(d);if(id===top){const t=document.createElement('span');t.className='top';t.textContent='En tête';sm.appendChild(t)}
 box.appendChild(el)});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)box.querySelectorAll('.it').forEach(el=>{const f=first.get(el.dataset.id);if(f==null)return;const dy=f-el.getBoundingClientRect().top;if(dy){el.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'})}});
-$('vstate').textContent=ideas.size?(uid?'':'Connecte-toi pour voter.'):'Les idées retenues par le bureau apparaîtront ici. Propose la tienne avec le formulaire !';$('vstate').hidden=!!(ideas.size&&uid)}
-async function vote(id){if(busy||!uid)return;busy=true;const n=new Set(mine);n.has(id)?n.delete(id):n.add(id);
-const prev=mine;mine=n;counts[id]=(counts[id]||0)+(n.has(id)?1:-1);render();
-try{await db.doc('votes/'+uid).set({ids:[...n]})}catch(err){mine=prev;if(err&&err.code==='invalid_argument'){canWrite=false;$('vstate').hidden=false;$('vstate').textContent='Tu peux voir les idées, mais pas voter sur cette page.'}}
+$('vstate').textContent=ideas.size?'':'Les idées retenues par le bureau apparaîtront ici. Propose la tienne avec le formulaire !';$('vstate').hidden=!!ideas.size}
+async function vote(id){if(busy)return;busy=true;const n=new Set(mine);n.has(id)?n.delete(id):n.add(id);
+const prev=mine,pc=counts[id]||0;mine=n;counts[id]=pc+(n.has(id)?1:-1);render();
+try{await rpc('voter_idee',{p_idee:id,p_device:DEV})}catch(err){mine=prev;counts[id]=pc;render()}
 busy=false}
-(async()=>{let to=setTimeout(()=>{$('vstate').textContent='Les idées ne sont pas joignables pour le moment.'},10000);
-try{if(!window.claude)throw 0;db=await claude.use('db');const u=await claude.use('user');uid=u?await u.id():null}catch(e){db=null}
-if(!db){clearTimeout(to);$('vstate').textContent='Les idées retenues par le bureau apparaîtront ici très bientôt.';return}
-db.collection('idees').orderBy('at','desc').limit(300).onSnapshot(snap=>{if(!snap.metadata.fromCache)clearTimeout(to);ideas=new Map(snap.docs.map(d=>[d.id,d.data()]));$('live').hidden=false;render()},()=>{clearTimeout(to);$('vstate').textContent='Les idées ne sont pas joignables pour le moment.'});
-db.collection('votes').onSnapshot(snap=>{const c={};let me=null;snap.docs.forEach(d=>{const ids=(d.data()||{}).ids;if(Array.isArray(ids))ids.forEach(i=>{if(typeof i==='string')c[i]=(c[i]||0)+1});if(d.id===uid)me=ids});counts=c;if(!busy)mine=new Set(Array.isArray(me)?me:[]);render()},()=>{});
-})();
+async function loadIdeas(){try{const r=await rpc('idees_publiques',{p_device:DEV});if(busy)return;ideas=new Map(r.map(x=>[x.id,{texte:x.texte,cat:x.categorie,prenom:x.prenom,at:Date.parse(x.created_at)}]));counts={};mine=new Set();r.forEach(x=>{counts[x.id]=+x.votes;if(x.moi)mine.add(x.id)});$('live').hidden=false;render()}catch(e){if(!ideas.size){$('vstate').textContent='Les idées ne sont pas joignables pour le moment.';$('vstate').hidden=false}}}
 const eggSvg='<svg viewBox="40 40 140 140" aria-hidden="true"><g transform="translate(16 26) scale(.82)"><path d="M62 150 C 92 168, 140 162, 160 132 C 140 140, 118 140, 104 130"/><path d="M104 130 C 84 116, 86 94, 100 80 C 114 66, 112 50, 104 42 C 96 33, 100 22, 112 22 C 120 22, 124 28, 128 36 L 138 44"/></g></svg>';
 let eggOn=false;
 function egg(){if(eggOn)return;eggOn=true;const w=document.createElement('div');w.className='egg';w.setAttribute('aria-hidden','true');
 w.innerHTML='<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 Q75 10 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V60 H0Z" fill="#8DB8E8" opacity=".55"/></svg><div class="sw">'+eggSvg+'</div>';
-const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent='Bien vu, tu as trouvé le cygne caché du Crew !';
-document.body.append(w,t);setTimeout(()=>{w.remove();t.remove();eggOn=false},4800)}
+const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent='Bien vu, tu as trouvé le cygne caché du Crew ! Prépare-toi…';
+document.body.append(w,t);setTimeout(()=>{w.remove();t.remove();eggOn=false},4800);setTimeout(()=>window.crewGame&&crewGame(),1800)}
 let clicks=[];document.querySelector('.hb a').addEventListener('click',()=>{const now=Date.now();clicks=clicks.filter(c=>now-c<2000);clicks.push(now);if(clicks.length>=5){clicks=[];egg()}});
 const kon=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let ki=0;
 addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;ki=k===kon[ki]?ki+1:(k===kon[0]?1:0);if(ki===kon.length){ki=0;egg()}});
@@ -500,6 +607,113 @@ const btn=$('fc').querySelector('button[type=submit]');btn.disabled=true;btn.tex
 try{await sendMail('Contact : '+$('sujet').value,{name:n,email:m,'Je viens pour':$('sujet').value,message:msg.slice(0,3000)});$('done2Txt').textContent='Ton message a bien été envoyé. Le bureau te répond au plus vite.'}
 catch(err){if(!err||!err.demo){$('fcErr').textContent=FAIL;$('fcErr').hidden=false;btn.disabled=false;btn.textContent='Envoyer';return}$('done2Txt').textContent=DEMO}
 btn.disabled=false;btn.textContent='Envoyer';$('fcErr').hidden=true;$('fcBody').style.display='none';$('done2').classList.add('on')});
+// ===== Contenu depuis Supabase =====
+const fr=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short'});
+const frL=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+async function loadContent(){
+  const [pj,bp,mb]=await Promise.allSettled([q('projets?select=*&order=ordre.asc,created_at.desc'),q('bons_plans?select=*&order=ordre.asc,created_at.desc'),q('membres?select=*&order=ordre.asc')]);
+  if(pj.status==='fulfilled'&&pj.value.length)$('proj').innerHTML=pj.value.map(projRow).join('');
+  if(bp.status==='fulfilled'&&bp.value.length){$('deals').innerHTML=bp.value.map(dealRow).join('');$('dNote').hidden=!bp.value.some(d=>d.exemple)}
+  if(mb.status==='fulfilled'&&mb.value.length){deck=mb.value.filter(m=>poles.includes(m.pole)).map(m=>({pole:m.pole,role:m.role,txt:m.mission,name:m.nom||'Prénom Nom',photo:''}));buildM()}
+}
+// compte à rebours
+let evt=null;
+async function loadEvt(){try{const r=await q('evenements?select=titre,lieu,debut&debut=gt.'+encodeURIComponent(new Date().toISOString())+'&order=debut.asc&limit=1');evt=r[0]||null}catch(e){}tick()}
+const pad=n=>String(n).padStart(2,'0');
+function tick(){const box=$('cdN'),b=box.querySelectorAll('b');
+  if(!evt){box.classList.add('off');b.forEach(x=>x.textContent='--');$('cdT').textContent='Bientôt annoncé';$('cdL').textContent='Le bureau prépare la suite. Reste branché !';return}
+  const t=Date.parse(evt.debut),ms=t-Date.now();if(ms<=0){evt=null;loadEvt();return}
+  box.classList.remove('off');const s=Math.floor(ms/1000);[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].forEach((v,i)=>{const x=i?pad(v):String(v);if(b[i].textContent!==x)b[i].textContent=x});
+  $('cdT').textContent=evt.titre;const l=frL.format(new Date(t));$('cdL').textContent=l.charAt(0).toUpperCase()+l.slice(1)+(evt.lieu?' · '+evt.lieu:'')}
+setInterval(tick,1000);
+// sondage du jour
+let poll=null,pollBuilt='',pollBusy=false;
+async function loadPoll(){try{const p=await rpc('sondage_du_jour',{p_device:DEV});if(!pollBusy){poll=p;drawPoll()}}catch(e){if(!poll)$('pollQ').textContent='Sondage indisponible pour le moment.'}}
+function drawPoll(){const box=$('pollO');
+  if(!poll){$('pollQ').textContent='Pas de sondage en cours.';box.innerHTML='';$('pollN').textContent='Le prochain arrive bientôt.';pollBuilt='';return}
+  if(pollBuilt!==poll.id){pollBuilt=poll.id;$('pollQ').textContent=poll.question;box.innerHTML=poll.options.map((o,i)=>`<button type="button" class="po" data-k="${i+1}" aria-pressed="false"><i></i><b>${esc(o)}</b><em></em></button>`).join('')}
+  const v=poll.votes.map(Number),tot=v.reduce((a,b)=>a+b,0),voted=poll.moi!=null;
+  box.querySelectorAll('.po').forEach((el,i)=>{const pc=tot?Math.round(v[i]*100/tot):0;el.setAttribute('aria-pressed',poll.moi===i+1);el.querySelector('i').style.width=(voted?pc:0)+'%';el.querySelector('em').textContent=voted?pc+' %':''});
+  $('pollN').textContent=voted?tot+' vote'+(tot>1?'s':'')+' · tu peux changer d’avis':'Vote pour voir les résultats en direct.'}
+$('pollO').addEventListener('click',async e=>{const b=e.target.closest('.po');if(!b||!poll||pollBusy)return;const k=+b.dataset.k;if(poll.moi===k)return;
+  pollBusy=true;const prev=JSON.parse(JSON.stringify(poll));if(poll.moi)poll.votes[poll.moi-1]--;poll.votes[k-1]=+poll.votes[k-1]+1;poll.moi=k;drawPoll();
+  try{await rpc('voter_sondage',{p_sondage:poll.id,p_device:DEV,p_choix:k})}catch(err){poll=prev;drawPoll()}pollBusy=false;loadPoll()});
+// actus + réactions
+const EMO=['🔥','😂','👏','❤️'];let actus=null,reac={},rxBusy=false;
+async function loadActus(){try{const [a,r]=await Promise.all([q('actus?select=id,titre,texte,tag,created_at&order=created_at.desc&limit=60'),rpc('reactions_actus',{p_device:DEV})]);if(rxBusy)return;actus=a;reac={};r.forEach(x=>{(reac[x.actu_id]=reac[x.actu_id]||{})[x.emoji]={n:+x.n,me:x.moi}});drawActus()}catch(e){}}
+function drawActus(){if(!actus||!actus.length)return;const box=$('actus');
+  box.innerHTML=actus.map(a=>`<div data-id="${a.id}"><span class="d">${fr.format(new Date(a.created_at))}</span><div><b class="big">${esc(a.titre)}</b>${a.texte?`<p>${esc(a.texte).replace(/\n/g,'<br>')}</p>`:''}<div class="rx">${EMO.map(e=>{const x=(reac[a.id]||{})[e]||{n:0,me:false};return `<button type="button" data-e="${e}" aria-pressed="${x.me}" aria-label="Réagir ${e}, ${x.n}">${e}<span>${x.n||''}</span></button>`}).join('')}</div></div><span class="st">${esc(a.tag)}</span></div>`).join('')}
+$('actus').addEventListener('click',async e=>{const b=e.target.closest('.rx button');if(!b)return;const id=b.closest('[data-id]').dataset.id,em=b.dataset.e;
+  const m=reac[id]=reac[id]||{},x=m[em]=m[em]||{n:0,me:false};x.me=!x.me;x.n+=x.me?1:-1;b.setAttribute('aria-pressed',x.me);b.querySelector('span').textContent=x.n||'';b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  rxBusy=true;try{await rpc('reagir',{p_actu:id,p_device:DEV,p_emoji:em})}catch(err){x.me=!x.me;x.n+=x.me?1:-1;drawActus()}rxBusy=false});
+// rafraîchissement selon l'onglet visible
+window.crewRefresh=t=>{if(t==='accueil'){loadPoll();loadEvt()}if(t==='actus')loadActus();if(t==='idees')loadIdeas()};
+setInterval(()=>{if(document.hidden)return;if(cur0==='accueil')loadPoll();if(cur0==='actus')loadActus();if(cur0==='idees')loadIdeas()},12000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)crewRefresh(cur0)});
+loadContent();crewRefresh(cur0);
+
+// ===== Navigation mobile : barre du bas, feuille « Plus », balayage =====
+const sheet=$('sheet');
+$('bnMore').addEventListener('click',()=>{sheet.hidden=false});
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.hidden=true});
+let tx=0,ty=0,tt=0,tok=false;
+document.querySelector('main').addEventListener('touchstart',e=>{const t=e.touches[0];tok=e.touches.length===1&&!e.target.closest('input,textarea,select,.stage,.filters,.deals,.rx,dialog');tx=t.clientX;ty=t.clientY;tt=Date.now()},{passive:true});
+document.querySelector('main').addEventListener('touchend',e=>{if(!tok)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+  if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6||Date.now()-tt>700)return;const i=T.findIndex(x=>x[0]===cur0),j=i+(dx<0?1:-1);if(j<0||j>=T.length)return;sw=dx<0?1:-1;location.hash=T[j][0]},{passive:true});
+// installation (PWA)
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('inst').hidden=false});
+$('inst').addEventListener('click',async()=>{if(!dip)return;dip.prompt();await dip.userChoice.catch(()=>{});dip=null;$('inst').hidden=true});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)$('iosTip').hidden=false;
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// ===== Flappy Cygne =====
+{
+const fg=$('fg'),cv=$('fgCv'),cx=cv.getContext('2d'),W=360,H=640,GROUND=584;
+let st='ready',y=300,vy=0,pipes=[],score=0,best=0,raf=0,last=0,acc=0,fr2=0,dist=0;
+try{best=+localStorage.getItem('crewBest')||0}catch(e){}
+const GAP=158,PW=62,SPD=2.6,SP=205,GR=.42,JUMP=-7.4,R=15;
+function reset(){st='ready';y=300;vy=0;pipes=[];score=0;dist=0;$('fgP').hidden=true}
+function flap(){if(st==='over')return;if(st==='ready')st='play';vy=JUMP}
+function step(){fr2++;if(st==='ready'){y=300+Math.sin(fr2/14)*8;return}
+  if(st!=='play')return;
+  vy=Math.min(vy+GR,10);y+=vy;dist+=SPD;
+  if(!pipes.length||pipes[pipes.length-1].x<W-SP)pipes.push({x:W+20,g:110+Math.random()*(GROUND-GAP-180),ok:false});
+  pipes.forEach(p=>{p.x-=SPD;if(!p.ok&&p.x+PW<90){p.ok=true;score++}});
+  if(pipes[0]&&pipes[0].x<-PW)pipes.shift();
+  const hit=y+R>GROUND||y-R<0||pipes.some(p=>90+R>p.x&&90-R<p.x+PW&&(y-R<p.g||y+R>p.g+GAP));
+  if(hit)over()}
+function draw(){
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1A4067');g.addColorStop(1,'#3E6E9E');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.fillStyle='rgba(255,255,255,.06)';for(let i=0;i<5;i++){const bx=((i*97-dist*.3)%(W+120)+W+120)%(W+120)-60;cx.beginPath();cx.arc(bx,140+i*70%200,40+i*6,0,7);cx.fill()}
+  pipes.forEach(p=>{cx.fillStyle='#0F2238';cx.fillRect(p.x,0,PW,p.g);cx.fillRect(p.x,p.g+GAP,PW,GROUND-p.g-GAP);cx.fillStyle='#8DB8E8';cx.fillRect(p.x-4,p.g-14,PW+8,14);cx.fillRect(p.x-4,p.g+GAP,PW+8,14)});
+  cx.fillStyle='#8DB8E8';cx.fillRect(0,GROUND,W,H-GROUND);cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();
+  for(let x=0;x<=W;x+=4)cx.lineTo(x,GROUND+6+Math.sin((x+dist)/18)*4);cx.stroke();
+  cx.save();cx.translate(90,y);cx.rotate(Math.max(-.5,Math.min(1.1,vy/11)));const fl=Math.sin(fr2/(st==='play'?3:7));
+  cx.fillStyle='#fff';cx.beginPath();cx.ellipse(-4,6,19,12,0,0,7);cx.fill();cx.beginPath();cx.moveTo(-22,2);cx.lineTo(-30,-6);cx.lineTo(-18,8);cx.fill();
+  cx.strokeStyle='#fff';cx.lineWidth=7;cx.lineCap='round';cx.beginPath();cx.moveTo(8,2);cx.bezierCurveTo(16,-6,6,-16,12,-24);cx.stroke();
+  cx.beginPath();cx.arc(14,-25,6.5,0,7);cx.fill();cx.fillStyle='#8DB8E8';cx.beginPath();cx.moveTo(19,-28);cx.lineTo(28,-24);cx.lineTo(19,-21);cx.fill();
+  cx.fillStyle='#0F2238';cx.beginPath();cx.arc(15.5,-26.5,1.6,0,7);cx.fill();
+  cx.fillStyle='#8DB8E8';cx.beginPath();cx.ellipse(-6,4+fl*3,11,5+fl*2,-.25,0,7);cx.fill();cx.restore();
+  cx.fillStyle='#fff';cx.textAlign='center';cx.font='800 64px "Saira Condensed",sans-serif';if(st!=='ready')cx.fillText(score,W/2,96);
+  if(st==='ready'){cx.font='800 46px "Saira Condensed",sans-serif';cx.fillText('FLAPPY CYGNE',W/2,150);cx.font='700 18px Saira,sans-serif';cx.fillText('Touche l’écran pour voler',W/2,190);if(best)cx.fillText('Ton record : '+best,W/2,218)}}
+function loop(t){raf=requestAnimationFrame(loop);if(!last)last=t;acc+=Math.min(100,t-last);last=t;while(acc>=1000/60){step();acc-=1000/60}draw()}
+async function board(){try{const r=await rpc('classement');const me=(localStorage.getItem('crewPseudo')||'');$('fgL').innerHTML=r.length?r.map((x,i)=>`<li class="${x.pseudo===me?'me':''}"><span>${i+1}. ${esc(x.pseudo)}</span><b>${x.score}</b></li>`).join(''):'<li><small>Personne pour l’instant : à toi de jouer !</small></li>'}catch(e){$('fgL').innerHTML='<li><small>Classement indisponible.</small></li>'}}
+async function save(p){try{await rpc('envoyer_score',{p_device:DEV,p_pseudo:p,p_score:score})}catch(e){}board()}
+function over(){st='over';if(navigator.vibrate)navigator.vibrate(60);const rec=score>best;if(rec){best=score;try{localStorage.setItem('crewBest',best)}catch(e){}}
+  $('fgT').textContent=rec&&score?'Nouveau record !':'Perdu !';$('fgS').textContent='Score : '+score+' · record : '+best;
+  let p='';try{p=localStorage.getItem('crewPseudo')||''}catch(e){}$('fgN').value=p;$('fgF').hidden=!!p;$('fgP').hidden=false;
+  if(p&&score)save(p);else board();setTimeout(()=>(p?$('fgR'):$('fgN')).focus(),50)}
+$('fgF').addEventListener('submit',e=>{e.preventDefault();const p=$('fgN').value.trim().slice(0,16);if(!p){$('fgN').focus();return}try{localStorage.setItem('crewPseudo',p)}catch(err){}$('fgF').hidden=true;save(p)});
+$('fgR').addEventListener('click',reset);
+cv.addEventListener('pointerdown',e=>{e.preventDefault();flap()});
+function key(e){if(fg.hidden)return;if(e.key==='Escape'){close();return}if((e.key===' '||e.key==='ArrowUp')&&e.target.tagName!=='INPUT'){e.preventDefault();if(st==='over')reset();else flap()}}
+addEventListener('keydown',key);
+function close(){fg.hidden=true;cancelAnimationFrame(raf);document.body.style.overflow=''}
+$('fgX').addEventListener('click',close);
+window.crewGame=()=>{if(!fg.hidden)return;fg.hidden=false;document.body.style.overflow='hidden';reset();last=0;acc=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);board()};
+if(location.hash==='#flappy'){history.replaceState(null,'',location.pathname+'#accueil');crewGame()}
+}
 }
 </script>
 </body>
