@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pigier Crew · BDE de Pigier Valenciennes</title>
+<link rel="icon" type="image/svg+xml" href="logo-bleu.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#1A4067;--sky:#8DB8E8;--bg:#fff;--alt:#F2F5F9;--ink:#0F2238;--mut:#55657A;--rule:#0F2238;--line:#D5DFEB;--head:#1A4067}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0B1726;--alt:#10203A;--ink:#EEF3F9;--mut:#9FB0C4;--rule:#3A4E68;--line:#22364F;--head:#EEF3F9}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0B1726;--alt:#10203A;--ink:#EEF3F9;--mut:#9FB0C4;--rule:#3A4E68;--line:#22364F;--head:#EEF3F9}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:.95}
+.big{font-family:"Saira Condensed",Saira,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border:2px solid currentColor;border-radius:4px;font-family:Saira,sans-serif;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;background:none;transition:background .15s,color .15s}
+.btn.f{background:var(--navy);border-color:var(--navy);color:#fff}.btn.f:hover{background:#0F2238;border-color:#0F2238}
+.btn.wh{background:#fff;border-color:#fff;color:var(--navy)}.btn.wh:hover{background:var(--sky);border-color:var(--sky)}
+.btn.ol{color:#fff}.btn.ol:hover{background:#fff;color:var(--navy)}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:#1A4067;display:grid;place-items:center;cursor:pointer;animation:bye .7s cubic-bezier(.7,0,.2,1) 5.4s forwards}
+#intro video{width:100%;height:100%;object-fit:contain}
+#intro.skip{animation:bye .55s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes bye{to{transform:translateY(-100%);visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<div id="intro" aria-hidden="true"><video src="pigier-crew-intro.mp4" autoplay muted playsinline preload="auto"></video></div>
+<script>try{if(sessionStorage.getItem('crewIntro'))document.getElementById('intro').remove();else sessionStorage.setItem('crewIntro','1')}catch(e){}</script>
+
+<style>
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(255,255,255,.12)}
+.hb{display:flex;align-items:center;gap:20px;min-height:72px}
+.hb img{height:46px;width:auto}
+.hb .btn{margin-left:auto;min-height:44px;font-size:15px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid rgba(255,255,255,.3);border-radius:4px;text-decoration:none;font-family:Saira,sans-serif;font-weight:600;font-size:15px;color:#DCE6F2;transition:border-color .15s,background .15s}
+.tabs a:hover{border-color:#fff;color:#fff}
+.tabs a[aria-current=page]{background:#fff;border-color:#fff;color:var(--navy)}
+</style>
+<header><div class="w">
+<div class="hb"><a href="#accueil" aria-label="Pigier Crew, accueil"><img src="logo-blanc.svg" alt="Pigier Crew"></a><a class="btn wh" href="#contact">Rejoindre</a></div>
+<nav class="tabs" id="tabs" aria-label="Onglets"></nav>
+</div></header>
+
+<main>
+
+<style>
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:end;padding-top:clamp(40px,7vw,96px)}
+.hero h1{font-size:clamp(56px,9vw,128px)}
+.hero h1 span{display:block}
+.hero p{font-size:19px;color:#DCE6F2;max-width:42ch;margin:28px 0 32px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:clamp(40px,6vw,80px)}
+.crest{align-self:stretch;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 0 clamp(40px,6vw,80px)}
+.crest img{width:100%;max-width:340px}
+@media(max-width:800px){.hero .w{grid-template-columns:1fr}.crest{border:0;padding:0 0 40px;order:-1;justify-content:flex-start}.crest img{max-width:240px}.hero .cta{padding-bottom:48px}}
+.idx a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:24px;align-items:center;padding:28px 0;border-top:1px solid var(--line);text-decoration:none}
+.idx a:last-child{border-bottom:1px solid var(--line)}
+.idx b{font-size:clamp(32px,4.5vw,52px);color:var(--head);transition:color .15s}
+.idx span{color:var(--mut);font-size:17px}
+.idx i{font-style:normal;font-size:28px;color:var(--head);transition:transform .2s}
+.idx a:hover b{color:var(--sky)}.idx a:hover i{transform:translateX(6px)}
+@media(max-width:700px){.idx a{grid-template-columns:1fr auto;gap:6px 16px}.idx span{grid-column:1;grid-row:2}.idx i{grid-row:1/3;grid-column:2}}
+.sec{padding-block:clamp(48px,7vw,96px)}
+.lab{font-family:Saira,sans-serif;font-weight:700;font-size:15px;color:var(--mut);margin-bottom:12px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:2px solid var(--rule)}
+.duo div{padding:32px 32px 32px 0}
+.duo div+div{border-left:1px solid var(--line);padding-left:32px}
+.duo h3{font-size:44px;color:var(--head);margin-bottom:14px}
+.duo p{color:var(--mut);font-size:17px;max-width:44ch}
+@media(max-width:700px){.duo{grid-template-columns:1fr}.duo div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+.ib{background:var(--sky);color:#0F2238}
+.ib .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.ib h2{font-size:clamp(40px,6vw,72px)}
+.ib form{display:flex;gap:0;border:2px solid #0F2238;border-radius:4px;background:#fff}
+.ib input{flex:1;border:0;padding:0 18px;min-height:58px;font-size:16px;background:none;color:#0F2238}
+.ib input:focus{outline:none}
+.ib button{border:0;background:#0F2238;color:#fff;padding:0 22px;font-family:Saira,sans-serif;font-weight:700;cursor:pointer}
+@media(max-width:800px){.ib .w{grid-template-columns:1fr}}
+</style>
+<div data-tab="accueil" hidden>
+<section class="hero"><div class="w">
+<div><h1 class="big">Le BDE de<span>Pigier Valenciennes</span></h1><p>Le Crew fait vivre le campus, entre deux semaines en entreprise.</p><div class="cta"><a class="btn wh" href="#contact">Rejoindre le Crew</a><a class="btn ol" href="#projets">Nos projets</a></div></div>
+<div class="crest"><img src="logo-blanc.svg" alt="Logo Pigier Crew, le cygne de Valenciennes"></div>
+</div></section>
+<section class="sec"><div class="w">
+<div class="duo"><div><h3 class="big">Pigier</h3><p>On reprend les codes de l'école : le bleu profond, le blanc et des lettres géométriques. Le Crew fait partie de Pigier et ça se voit.</p></div><div><h3 class="big">Valenciennes</h3><p>Le cygne, emblème de la ville, est notre symbole. Le Crew est fier de sa ville et de son campus.</p></div></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="w">
+<p class="lab">Sur le site</p>
+<div class="idx" id="idx"></div>
+</div></section>
+<section class="ib sec"><div class="w">
+<h2 class="big">Une idée pour le Crew ?</h2>
+<form id="qf"><input id="qi" placeholder="Ex. une sortie bowling entre promos" aria-label="Ton idée"><button type="submit">Proposer</button></form>
+</div></section>
+</div>
+
+<style>
+.ph{background:var(--navy);color:#fff;padding-block:clamp(40px,6vw,80px)}
+.ph h2{font-size:clamp(56px,10vw,120px)}
+.ph p{color:#DCE6F2;font-size:18px;max-width:56ch;margin-top:20px}
+.rows>div{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:28px 0;border-top:1px solid var(--line)}
+.rows>div:first-child{border-top:2px solid var(--rule)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows .d{font-family:Saira,sans-serif;font-weight:700;color:var(--mut)}
+.rows b{font-size:clamp(28px,3.5vw,40px);color:var(--head);display:block}
+.rows p{color:var(--mut);margin-top:8px}
+.st{font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 10px;color:var(--mut);white-space:nowrap}
+@media(max-width:700px){.rows>div{grid-template-columns:1fr;gap:8px}}
+</style>
+<div data-tab="actus" hidden>
+<section class="ph"><div class="w"><h2 class="big">Actualités</h2><p>Annonces, retours sur les événements et photos : toute la vie du Crew au même endroit.</p></div></section>
+<section class="sec"><div class="w">
+<div class="rows"><div><span class="d">Bientôt</span><div><b class="big">Les premières actus arrivent</b><p>Le bureau se met en place. En attendant, suis le Crew sur Instagram : @pigiercrew.</p></div><span class="st">À venir</span></div></div>
+</div></section>
+</div>
+
+<div data-tab="projets" hidden>
+<section class="ph"><div class="w"><h2 class="big">Nos projets</h2><p>Le bureau prépare le programme de l'année. Chaque projet apparaîtra ici dès qu'il est validé, avec sa date et les infos pour participer.</p></div></section>
+<section class="sec"><div class="w">
+<div class="rows" id="proj"></div>
+<p style="margin-top:32px"><a class="btn f" href="#idees">Proposer une idée de projet</a></p>
+</div></section>
+</div>
+
+<style>
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:28px;scrollbar-width:none}
+.filters button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:4px;background:none;font-family:Saira,sans-serif;font-weight:600;font-size:15px;cursor:pointer}
+.filters button span{color:var(--mut);margin-left:6px;font-weight:500}
+.filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.filters button[aria-pressed=true] span{color:#DCE6F2}
+.orbit{background:var(--navy);color:#fff;border-radius:4px;padding:clamp(20px,4vw,48px) 12px;overflow:hidden}
+.stage{position:relative;width:min(640px,100%);aspect-ratio:1;margin:0 auto;--spin:90s;--R:640px}
+.arc{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round}
+.ring{position:absolute;inset:0;animation:spin var(--spin) linear infinite;pointer-events:none}
+.slot{pointer-events:auto}
+.arc{pointer-events:none}
+.ring.r2{animation-direction:reverse;animation-duration:calc(var(--spin)*.8)}
+.stage.hold .ring,.stage.hold .av2{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slot{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform:rotate(var(--a)) translate(var(--r)) rotate(calc(var(--a)*-1))}
+.av2{width:100%;height:100%;animation:spin var(--spin) linear infinite reverse}
+.r2 .av2{animation-direction:normal;animation-duration:calc(var(--spin)*.8)}
+.av2 button{width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:#2A5A8C;padding:0;cursor:pointer;overflow:hidden;display:grid;place-items:end center;transition:transform .3s cubic-bezier(.3,1.4,.5,1),border-color .2s,opacity .3s,box-shadow .3s}
+.r2 .av2 button{border-color:var(--sky)}
+.av2 button svg{width:80%;fill:#4D7DB0}
+.av2 button img{width:100%;height:100%;object-fit:cover}
+.av2 button:hover,.av2 button:focus-visible,.av2 button.on{transform:scale(1.22);border-color:#fff;box-shadow:0 0 0 5px rgba(141,184,232,.45)}
+.av2 button:focus-visible{outline:none}
+.av2 button.dim{opacity:.22}
+.core{position:absolute;left:50%;top:50%;width:38%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-align:center;pointer-events:none;z-index:2}
+.slot:hover,.slot:focus-within{z-index:3}
+.core>div{grid-area:1/1;display:grid;justify-items:center;gap:6px;transition:opacity .35s,transform .35s}
+.core .lg img{width:82%}
+.core .lg span{font-size:13px;color:#DCE6F2;font-weight:600}
+.core .who{opacity:0;transform:scale(.9);pointer-events:none}
+.stage.show .core .lg{opacity:0;transform:scale(.9)}
+.stage.show .core .who{opacity:1;transform:none;pointer-events:auto}
+.who .ph4{width:52%;aspect-ratio:1;border-radius:50%;background:#2A5A8C;border:3px solid var(--sky);overflow:hidden;display:grid;place-items:end center}
+.who .ph4 svg{width:80%;fill:#4D7DB0}.who .ph4 img{width:100%;height:100%;object-fit:cover}
+.who b{font-family:"Saira Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(16px,3vw,24px);line-height:1}
+.who span{font-size:clamp(11px,1.8vw,14px);color:#DCE6F2;line-height:1.2;max-width:90%}
+.who button{margin-top:2px;min-height:34px;padding:0 12px;border:1.5px solid #fff;border-radius:4px;background:none;color:#fff;font-family:Saira,sans-serif;font-weight:700;font-size:13px;cursor:pointer}
+.who button:hover{background:#fff;color:var(--navy)}
+.lgd{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:20px;font-size:14px;color:#DCE6F2}
+.lgd span{display:flex;align-items:center;gap:8px}
+.lgd i{width:14px;height:14px;border-radius:50%;border:3px solid var(--sky)}
+.lgd i.o{border-color:#fff}
+@media (prefers-reduced-motion:reduce){.ring,.av2{animation:none}}
+dialog.pf{border:0;padding:0;max-width:min(860px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog.pf::backdrop{background:rgba(8,18,31,.7)}
+dialog.pf[open]{animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.pfg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.pfi{background:var(--navy);aspect-ratio:4/5;display:grid;place-items:end center;overflow:hidden}
+.pfi svg{width:78%;fill:#2A5A8C}.pfi img{width:100%;height:100%;object-fit:cover}
+.pfb{padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:14px}
+.pfb .pl{font-family:Saira,sans-serif;font-weight:700;font-size:14px;color:var(--mut)}
+.pfb h3{font-family:"Saira Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(40px,6vw,60px);color:var(--head);line-height:.95}
+.pfb .rl{font-family:Saira,sans-serif;font-weight:700;font-size:19px;border-top:2px solid var(--rule);padding-top:12px}
+.pfb p{color:var(--mut);font-size:17px}
+.nav3{margin-top:auto;display:flex;gap:8px;justify-content:space-between;align-items:center}
+.nav3 button{min-height:46px;min-width:46px;border:1.5px solid var(--line);border-radius:4px;background:none;font-weight:700;cursor:pointer;padding:0 14px}
+.nav3 button:hover{border-color:var(--rule)}
+.nav3 .x{background:var(--navy);border-color:var(--navy);color:#fff}
+@media(max-width:640px){.pfg{grid-template-columns:1fr}.pfi{aspect-ratio:16/10}}
+@media (prefers-reduced-motion:reduce){.rise,dialog.pf[open]{animation:none}}
+</style>
+<div data-tab="membres" hidden>
+<dialog class="pf" id="pf" aria-labelledby="pfName"><div class="pfg"><div class="pfi" id="pfImg"></div><div class="pfb"><span class="pl" id="pfPole"></span><h3 id="pfName"></h3><div class="rl" id="pfRole"></div><p id="pfTxt"></p><div class="nav3"><div style="display:flex;gap:8px"><button type="button" id="pfPrev" aria-label="Membre précédent">←</button><button type="button" id="pfNext" aria-label="Membre suivant">→</button></div><button type="button" class="x" id="pfClose">Fermer</button></div></div></div></dialog>
+<section class="ph"><div class="w"><h2 class="big">Nos membres</h2><p>Les 17 étudiants qui font tourner le Crew, réunis autour du cygne. Survole ou touche un portrait pour découvrir qui fait quoi.</p></div></section>
+<section class="sec"><div class="w"><div class="filters" id="filters" role="group" aria-label="Filtrer par pôle"></div><div class="orbit"><div class="stage" id="stage"><svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" stroke="#8DB8E8" stroke-width=".6" opacity=".7"/><circle cx="50" cy="50" r="27" stroke="#fff" stroke-width=".4" opacity=".35"/></svg><div class="ring r1" id="r1"></div><div class="ring r2" id="r2"></div>
+<div class="core"><div class="lg"><img src="logo-blanc.svg" alt="Pigier Crew"><span>17 membres</span></div><div class="who" aria-live="polite"><div class="ph4" id="whoImg"></div><b id="whoName"></b><span id="whoRole"></span><button type="button" id="whoMore">Voir la fiche</button></div></div></div>
+<div class="lgd"><span><i></i>Bureau</span><span><i class="o"></i>Pôles</span></div></div>
+<p class="note">Noms et photos pour l'exemple : à remplacer par ceux des membres.</p></div></section>
+</div>
+
+<style>
+.deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.dl{border:2px solid var(--rule);border-radius:4px;display:grid}
+.dl .tp{padding:22px;border-bottom:2px dashed var(--line);display:flex;justify-content:space-between;align-items:start;gap:12px}
+.dl .tp b{font-size:64px;color:var(--head)}
+.dl .tp span{font-size:13px;font-weight:700;color:var(--mut)}
+.dl .bt{padding:22px;display:grid;gap:10px}
+.dl .bt b{font-family:Saira,sans-serif;font-size:20px}
+.dl .bt span{color:var(--mut)}
+.rv{min-height:46px;border:1.5px solid var(--line);border-radius:4px;background:none;font-weight:700;cursor:pointer;margin-top:6px}
+.rv:hover{border-color:var(--rule)}
+.rv[aria-expanded=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+</style>
+<div data-tab="bons-plans" hidden>
+<section class="ph"><div class="w"><h2 class="big">Bons plans</h2><p>Des réductions chez nos partenaires, réservées aux membres du Crew.</p></div></section>
+<section class="sec"><div class="w"><div class="deals" id="deals"></div><p class="note">Exemples de présentation : les vraies offres arriveront avec les premiers partenaires.</p></div></section>
+</div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.steps>div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.steps>div:first-child{border-top:2px solid var(--rule)}
+.steps i{font-style:normal;font-size:44px;color:var(--sky);line-height:1}
+.steps span{font-size:17px}
+form.fm{display:grid;gap:18px}
+label,.fl{font-weight:700;font-size:14px;display:grid;gap:8px}
+input,select,textarea{font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);min-height:52px}
+input:focus,select:focus,textarea:focus{border-color:var(--navy);outline:none}
+textarea{min-height:140px;resize:vertical}
+.cnt{font-size:13px;color:var(--mut);justify-self:end;margin-top:-10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:none;font-weight:600;font-size:14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chk{display:flex;align-items:center;gap:10px;font-weight:500;font-size:16px}
+.chk input{min-height:auto;width:22px;height:22px;accent-color:var(--navy)}
+.done{display:none;border-top:2px solid var(--rule);padding-top:24px;gap:12px}
+.done.on{display:grid}
+.done b{font-size:44px;color:var(--head)}
+.done p{color:var(--mut);max-width:44ch}
+</style>
+<div data-tab="idees" hidden>
+<section class="ph"><div class="w"><h2 class="big">Boîte à idées</h2><p>Une idée d'événement, de sortie ou d'amélioration pour le campus ? Envoie-la au bureau : les idées retenues sont publiées ici, et tout le monde peut voter.</p></div></section>
+<section class="sec"><div class="w two">
+<div class="steps"><div><i class="big">1</i><span>Tu proposes ton idée, avec ton prénom ou en anonyme.</span></div><div><i class="big">2</i><span>Le bureau la reçoit par mail et l'étudie en réunion.</span></div><div><i class="big">3</i><span>Si elle est retenue, elle est publiée ici et tout le monde peut voter.</span></div></div>
+<form class="fm" id="fi" novalidate>
+<div id="fiBody" style="display:grid;gap:18px">
+<label for="idee">Ton idée<textarea id="idee" maxlength="400" placeholder="Décris ton idée en quelques lignes"></textarea></label><span class="cnt" id="cnt">0 / 400</span>
+<div class="fl"><span>Catégorie</span><div class="chips" id="chips"></div></div>
+<label class="chk" for="anon"><input id="anon" type="checkbox"> Rester anonyme</label>
+<label for="prenom" id="plab">Prénom<input id="prenom" autocomplete="given-name"></label>
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<p id="fiErr" role="alert" hidden style="color:#C0392B;font-weight:700"></p>
+<button class="btn f" type="submit" style="justify-self:start">Envoyer mon idée</button>
+</div>
+<div class="done" id="done" role="status"><b class="big">Merci !</b><p id="doneTxt">Ton idée est publiée dans la liste ci-dessous. Vote aussi pour celles des autres.</p><button class="btn f" type="button" id="again" style="justify-self:start">Proposer une autre idée</button></div>
+</form>
+</div>
+<div class="w"><style>
+.vt{border-top:2px solid var(--rule);margin-top:clamp(48px,6vw,80px);padding-top:28px}
+.vh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
+.vh h3{font-size:clamp(36px,5vw,56px);color:var(--head)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mut)}
+.live[hidden]{display:none}
+.live i{width:9px;height:9px;border-radius:50%;background:#2FB36B;box-shadow:0 0 0 0 rgba(47,179,107,.5);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px rgba(47,179,107,0)}100%{box-shadow:0 0 0 0 rgba(47,179,107,0)}}
+#ideas{position:relative}
+.it{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+.vb{display:grid;justify-items:center;gap:2px;min-height:64px;width:64px;padding:8px 0;border:1.5px solid var(--line);border-radius:4px;background:none;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.vb:hover{border-color:var(--rule)}
+.vb:active{transform:scale(.94)}
+.vb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.vb b{font-family:Saira,sans-serif;font-size:20px;line-height:1}
+.vb[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.vb:disabled{opacity:.5;cursor:default}
+.it p{font-size:17px;overflow-wrap:anywhere}
+.it small{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.it .top{display:inline-block;font-size:12px;font-weight:700;background:var(--sky);color:#0F2238;border-radius:4px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.bump b{animation:bm .35s}
+@keyframes bm{40%{transform:scale(1.35)}}
+#vstate{color:var(--mut);padding:18px 0}
+</style>
+<div class="vt"><div class="vh"><h3 class="big">Les idées du campus</h3><span class="live" id="live" hidden><i></i>En direct</span></div>
+<p style="color:var(--mut);max-width:60ch">Vote pour les idées que tu veux voir se réaliser. Les plus soutenues remontent en tête et sont étudiées en priorité par le bureau.</p>
+<div id="ideas"></div><p id="vstate" role="status">Chargement des idées…</p>
+<p class="note">Les idées sont publiées ici après validation par le bureau.</p></div>
+</div></section>
+</div>
+
+<style>
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--rule)}
+.perks div{padding:28px 28px 28px 0}
+.perks div+div{border-left:1px solid var(--line);padding-left:28px}
+.perks b{display:block;font-size:30px;color:var(--head);margin-bottom:10px}
+.perks span{color:var(--mut)}
+@media(max-width:800px){.perks{grid-template-columns:1fr}.perks div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:40px}
+.slots div{background:var(--bg);aspect-ratio:2/1;display:grid;place-items:center;color:var(--mut);font-size:14px;font-weight:700}
+</style>
+<div data-tab="partenaires" hidden>
+<section class="ph"><div class="w"><h2 class="big">Partenaires</h2><p>Commerçant ou entreprise à Valenciennes ? Soutenez le Crew et faites-vous connaître auprès des étudiants de Pigier.</p><p style="margin-top:28px"><a class="btn wh" href="#contact">Devenir partenaire</a></p></div></section>
+<section class="sec"><div class="w">
+<div class="perks"><div><b class="big">Réseaux</b><span>Votre offre relayée sur l'Instagram et le TikTok du Crew.</span></div><div><b class="big">Bons plans</b><span>Votre réduction présentée sur ce site, avec votre logo.</span></div><div><b class="big">Supports</b><span>Votre logo sur nos affiches, nos événements et nos sweats.</span></div></div>
+<div class="slots"><div>Votre logo ici</div><div>Votre logo ici</div><div>Votre logo ici</div><div>Votre logo ici</div><div>Votre logo ici</div><div>Votre logo ici</div></div>
+</div></section>
+</div>
+
+<style>
+.ct>div{padding:22px 0;border-top:1px solid var(--line)}
+.ct>div:first-child{border-top:2px solid var(--rule)}
+.ct span{display:block;font-size:14px;font-weight:700;color:var(--mut)}
+.ct b{font-family:Saira,sans-serif;font-size:24px;color:var(--head)}
+</style>
+<div data-tab="contact" hidden>
+<section class="ph"><div class="w"><h2 class="big">Rejoins le Crew</h2><p>Tu veux participer, aider le bureau ou devenir partenaire ? Laisse-nous un message.</p></div></section>
+<section class="sec"><div class="w two">
+<div><div class="ct"><div><span>E-mail</span><b>contact@pigiercrew.fr</b></div><div><span>Instagram et TikTok</span><b>@pigiercrew</b></div><div><span>Campus</span><b>Pigier Valenciennes</b></div></div><p class="note">Adresse e-mail et comptes réseaux à confirmer.</p></div>
+<form class="fm" id="fc" novalidate>
+<div id="fcBody" style="display:grid;gap:18px">
+<label for="nom">Prénom et nom<input id="nom" autocomplete="name"></label>
+<label for="mail">E-mail<input id="mail" type="email" autocomplete="email"></label>
+<label for="sujet">Je viens pour<select id="sujet"><option>Rejoindre le BDE</option><option>Devenir partenaire</option><option>Autre</option></select></label>
+<label for="msg">Message<textarea id="msg"></textarea></label>
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<p id="fcErr" role="alert" hidden style="color:#C0392B;font-weight:700"></p>
+<button class="btn f" type="submit" style="justify-self:start">Envoyer</button>
+</div>
+<div class="done" id="done2" role="status"><b class="big">Merci !</b><p id="done2Txt"></p></div>
+</form>
+</div></section>
+</div>
+
+</main>
+
+<style>
+.egg{position:fixed;left:0;right:0;bottom:0;height:140px;z-index:90;pointer-events:none;overflow:hidden}
+.egg .wave{position:absolute;left:0;bottom:0;width:200%;height:60px;animation:wv 4s linear}
+.egg .sw{position:absolute;bottom:34px;left:-140px;width:110px;animation:swim 4.6s cubic-bezier(.4,0,.6,1) forwards}
+.egg .sw svg{width:100%;fill:none;stroke:var(--navy);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;animation:bob 1.1s ease-in-out infinite}
+:root[data-theme=dark] .egg .sw svg{stroke:#fff}
+@keyframes swim{to{transform:translateX(calc(100vw + 280px))}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+@keyframes wv{to{transform:translateX(-50%)}}
+.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:91;background:var(--navy);color:#fff;font-family:Saira,sans-serif;font-weight:700;padding:14px 20px;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:ti .4s ease;max-width:calc(100vw - 32px);text-align:center}
+@keyframes ti{from{opacity:0;transform:translate(-50%,10px)}}
+@media (prefers-reduced-motion:reduce){.egg{display:none}}
+</style>
+<style>
+footer{background:#0F2238;color:#9FB0C4;padding-block:40px;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer img{height:48px;width:auto}
+</style>
+<footer><div class="w"><img src="logo-blanc.svg" alt="Pigier Crew"><span>Pigier Crew · BDE de Pigier Valenciennes · Association étudiante</span><span>© 2026 Pigier Crew</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const T=[['accueil','Accueil'],['actus','Actualités'],['projets','Nos projets'],['membres','Nos membres'],['bons-plans','Bons plans'],['idees','Boîte à idées'],['partenaires','Partenaires'],['contact','Contact']];
+$('tabs').innerHTML=T.map(t=>`<a href="#${t[0]}">${t[1]}</a>`).join('');
+const show=()=>{const h=location.hash.slice(1);const t=T.some(x=>x[0]===h)?h:'accueil';
+document.querySelectorAll('[data-tab]').forEach(el=>el.hidden=el.dataset.tab!==t);
+document.querySelectorAll('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+t;a.setAttribute('aria-current',on?'page':'false');if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
+window.scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+
+const idx=[['actus','Actualités','Annonces, retours sur les événements et photos.'],['projets','Nos projets','Le programme de l\'année, annoncé dès sa validation.'],['membres','Nos membres','Les étudiants qui font tourner le Crew.'],['bons-plans','Bons plans','Des réductions chez nos partenaires.'],['partenaires','Partenaires','Soutenir le Crew et se faire connaître.']];
+$('idx').innerHTML=idx.map(i=>`<a href="#${i[0]}"><b class="big">${i[1]}</b><span>${i[2]}</span><i aria-hidden="true">→</i></a>`).join('');
+
+$('proj').innerHTML=['Projet à venir','Projet à venir','Projet à venir'].map(p=>`<div><span class="d">Date à venir</span><div><b class="big">${p}</b><p>Présenté ici après validation par le bureau.</p></div><span class="st">En préparation</span></div>`).join('');
+
+const sil='<svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="34" r="22"/><path d="M8 110c0-26 19-42 42-42s42 16 42 42z"/></svg>';
+const M=[
+['Bureau','PRÉ','Président·e','Représente le Crew auprès de l’école et coordonne toute l’équipe.'],
+['Bureau','VPR','Vice-président·e','Épaule la présidence et suit l’avancement des projets.'],
+['Bureau','TRÉ','Trésorier·e','Gère le budget, les cotisations et les dépenses du Crew.'],
+['Bureau','SEC','Secrétaire','Organise les réunions, rédige les comptes rendus et gère la boîte à idées.'],
+['Communication','COM','Responsable communication','Pilote l’Insta, le TikTok et le site du Crew.'],
+['Communication','COM','Pôle communication','Crée les visuels et les vidéos des événements.'],
+['Communication','COM','Pôle communication','Photos et stories pendant les événements.'],
+['Événements','EVT','Responsable événements','Imagine et coordonne le programme de l’année.'],
+['Événements','EVT','Pôle événements','Logistique, réservations et organisation sur place.'],
+['Événements','EVT','Pôle événements','Animation et inscriptions aux événements.'],
+['Événements','EVT','Pôle événements','Lien avec les promos et les délégués.'],
+['Partenariats','PAR','Responsable partenariats','Démarche les commerces et entreprises de Valenciennes.'],
+['Partenariats','PAR','Pôle partenariats','Négocie les bons plans pour les membres.'],
+['Partenariats','PAR','Pôle partenariats','Suit les sponsors et leurs contreparties.'],
+['Vie du campus','CAM','Responsable vie du campus','Fait vivre le quotidien à Pigier entre deux événements.'],
+['Vie du campus','CAM','Pôle vie du campus','Accueil des nouveaux et parrainage.'],
+['Vie du campus','CAM','Pôle vie du campus','Actions solidaires et entraide.']];
+const deck=M.map((m,i)=>({pole:m[0],role:m[2],txt:m[3],name:'Prénom Nom',photo:''}));
+const poles=['Bureau','Communication','Événements','Partenariats','Vie du campus'];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pic=d=>d.photo?`<img src="${esc(d.photo)}" alt="">`:sil;
+$('filters').innerHTML=['Tous',...poles].map((p,i)=>`<button type="button" aria-pressed="${i===0}" data-p="${p}">${p}<span>${p==='Tous'?deck.length:deck.filter(d=>d.pole===p).length}</span></button>`).join('');
+const stage=$('stage');let sel=-1,hideT=0;
+const place=(box,list,r,size)=>{box.innerHTML=list.map(([d,i],k)=>`<div class="slot" style="--a:${(360/list.length)*k-90}deg;--r:${r};--s:${size}"><div class="av2"><button type="button" data-i="${i}" aria-label="${esc(d.name)}, ${esc(d.role)}">${pic(d)}</button></div></div>`).join('')};
+const mi=deck.map((d,i)=>[d,i]);
+place($('r2'),mi.filter(x=>x[0].pole==='Bureau'),'calc(var(--R)*.27)','15%');
+place($('r1'),mi.filter(x=>x[0].pole!=='Bureau'),'calc(var(--R)*.42)','12%');
+const sro=new ResizeObserver(()=>stage.style.setProperty('--R',stage.clientWidth+'px'));sro.observe(stage);
+const pick=i=>{clearTimeout(hideT);sel=i;const d=deck[i];$('whoImg').innerHTML=pic(d);$('whoName').textContent=d.name;$('whoRole').textContent=d.role;stage.classList.add('show','hold');stage.querySelectorAll('.av2 button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))};
+const hide=()=>{hideT=setTimeout(()=>{stage.classList.remove('show','hold');stage.querySelectorAll('.av2 button.on').forEach(b=>b.classList.remove('on'));sel=-1},250)};
+stage.addEventListener('pointerover',e=>{const b=e.target.closest('.av2 button');if(b&&e.pointerType==='mouse')pick(+b.dataset.i)});
+stage.addEventListener('pointerout',e=>{const b=e.target.closest('.av2 button');if(b&&e.pointerType==='mouse'&&!b.contains(e.relatedTarget))hide()});
+stage.addEventListener('focusin',e=>{const b=e.target.closest('.av2 button');if(b)pick(+b.dataset.i)});
+stage.addEventListener('click',e=>{const b=e.target.closest('.av2 button');if(!b)return;const i=+b.dataset.i;if(sel===i&&stage.classList.contains('show'))open(i);else pick(i)});
+$('whoMore').addEventListener('click',()=>{if(sel>=0)open(sel)});
+$('stage').querySelector('.core').addEventListener('pointerenter',()=>clearTimeout(hideT));
+$('stage').querySelector('.core').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
+document.addEventListener('click',e=>{if(!e.target.closest('#stage')&&!e.target.closest('#pf'))hide()});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const p=b.dataset.p;stage.querySelectorAll('.av2 button').forEach(x=>x.classList.toggle('dim',p!=='Tous'&&deck[+x.dataset.i].pole!==p))});
+$('pfPrev').addEventListener('click',()=>open(cur-1));$('pfNext').addEventListener('click',()=>open(cur+1));
+$('pfClose').addEventListener('click',()=>pf.close?pf.close():pf.removeAttribute('open'));
+pf.addEventListener('click',e=>{if(e.target===pf)pf.close()});
+pf.addEventListener('keydown',e=>{if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
+
+
+const deals=[['-10 %','Restaurant','Sur l\'addition, le midi en semaine','CREW10'],['1 offert','Café','Une boisson offerte pour une achetée','CREWCAFE'],['-15 %','Boutique','Sur tout le magasin','CREW15']];
+$('deals').innerHTML=deals.map(d=>`<div class="dl"><div class="tp"><b class="big">${d[0]}</b><span>Exemple</span></div><div class="bt"><b>${d[1]}</b><span>${d[2]}</span><button class="rv" type="button" aria-expanded="false" data-c="${d[3]}">Afficher le code</button></div></div>`).join('');
+$('deals').addEventListener('click',e=>{const b=e.target.closest('.rv');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.textContent=on?'Code '+b.dataset.c+' · sur présentation de la carte':'Afficher le code'});
+
+const cats=['Événement','Sortie ou voyage','Action solidaire','Vie du campus','Autre'];
+$('chips').innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}">${c}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('idee').addEventListener('input',e=>$('cnt').textContent=e.target.value.length+' / 400');
+$('anon').addEventListener('change',e=>{$('plab').hidden=e.target.checked});
+
+let db=null,uid=null,mine=new Set(),counts={},ideas=new Map(),busy=false,canWrite=true;
+const cat=()=>{const b=$('chips').querySelector('[aria-pressed=true]');return b?b.textContent:'Autre'};
+const W3F_KEY='';// Clé Web3Forms liée à contact@pigiercrew.fr, à coller ici avant la mise en ligne
+async function sendMail(subject,fields){if(!W3F_KEY)throw{demo:true};
+const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({access_key:W3F_KEY,subject,from_name:'Site Pigier Crew'},fields))});
+const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw{demo:false}}
+const DEMO='L’envoi par le site arrive très bientôt. En attendant, écris-nous directement à contact@pigiercrew.fr.';
+const FAIL='L’envoi a échoué. Réessaie dans un instant ou écris directement à contact@pigiercrew.fr.';
+$('fi').addEventListener('submit',async e=>{e.preventDefault();const t=$('idee').value.trim();if(!t){$('idee').focus();return}
+if($('fi').querySelector('[name=botcheck]').checked)return;
+const anon=$('anon').checked;const p=anon?'Anonyme':($('prenom').value.trim().slice(0,40)||'Non précisé');
+const btn=$('fi').querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Envoi…';
+try{await sendMail('Nouvelle idée : '+cat(),{'Idée':t.slice(0,400),'Catégorie':cat(),'Proposée par':p});$('doneTxt').textContent='Ton idée a bien été envoyée au bureau. Si elle est retenue, elle apparaîtra dans la liste des idées du campus.'}
+catch(err){if(!err||!err.demo){$('fiErr').textContent=FAIL;$('fiErr').hidden=false;btn.disabled=false;btn.textContent='Envoyer mon idée';return}$('doneTxt').textContent=DEMO}
+btn.disabled=false;btn.textContent='Envoyer mon idée';$('fiErr').hidden=true;$('fiBody').style.display='none';$('done').classList.add('on')});
+const up='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+const meta=d=>[d.cat,d.prenom?'proposée par '+d.prenom:'anonyme'].filter(Boolean).join(' · ');
+function row(id,d){const el=document.createElement('div');el.className='it';el.dataset.id=id;
+el.innerHTML='<button class="vb" type="button" aria-pressed="false">'+up+'<b>0</b></button><div><p></p><small></small></div>';
+el.querySelector('p').textContent=String(d.texte||'');el.querySelector('small').textContent=meta(d);
+el.querySelector('.vb').addEventListener('click',()=>vote(id));return el}
+function render(){const box=$('ideas');const list=[...ideas.keys()];
+const first=new Map();box.querySelectorAll('.it').forEach(el=>first.set(el.dataset.id,el.getBoundingClientRect().top));
+list.sort((a,b)=>(counts[b]||0)-(counts[a]||0)||(ideas.get(b).at||0)-(ideas.get(a).at||0));
+box.querySelectorAll('.it').forEach(el=>{if(!ideas.has(el.dataset.id))el.remove()});
+let top=list.length&&(counts[list[0]]||0)>0?list[0]:null;
+list.forEach(id=>{let el=box.querySelector('.it[data-id="'+CSS.escape(id)+'"]');const d=ideas.get(id);
+if(!el){el=row(id,d)}else{el.querySelector('p').textContent=String(d.texte||'')}
+const b=el.querySelector('.vb');const n=counts[id]||0;const bn=b.querySelector('b');
+if(bn.textContent!==String(n)){bn.textContent=n;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+b.setAttribute('aria-pressed',mine.has(id));b.disabled=!uid||!canWrite;b.setAttribute('aria-label',(mine.has(id)?'Retirer mon vote':'Voter pour cette idée')+', '+n+' vote'+(n>1?'s':''));
+const sm=el.querySelector('small');sm.textContent=meta(d);if(id===top){const t=document.createElement('span');t.className='top';t.textContent='En tête';sm.appendChild(t)}
+box.appendChild(el)});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)box.querySelectorAll('.it').forEach(el=>{const f=first.get(el.dataset.id);if(f==null)return;const dy=f-el.getBoundingClientRect().top;if(dy){el.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'})}});
+$('vstate').textContent=ideas.size?(uid?'':'Connecte-toi pour voter.'):'Les idées retenues par le bureau apparaîtront ici. Propose la tienne avec le formulaire !';$('vstate').hidden=!!(ideas.size&&uid)}
+async function vote(id){if(busy||!uid)return;busy=true;const n=new Set(mine);n.has(id)?n.delete(id):n.add(id);
+const prev=mine;mine=n;counts[id]=(counts[id]||0)+(n.has(id)?1:-1);render();
+try{await db.doc('votes/'+uid).set({ids:[...n]})}catch(err){mine=prev;if(err&&err.code==='invalid_argument'){canWrite=false;$('vstate').hidden=false;$('vstate').textContent='Tu peux voir les idées, mais pas voter sur cette page.'}}
+busy=false}
+(async()=>{let to=setTimeout(()=>{$('vstate').textContent='Les idées ne sont pas joignables pour le moment.'},10000);
+try{if(!window.claude)throw 0;db=await claude.use('db');const u=await claude.use('user');uid=u?await u.id():null}catch(e){db=null}
+if(!db){clearTimeout(to);$('vstate').textContent='Les idées retenues par le bureau apparaîtront ici très bientôt.';return}
+db.collection('idees').orderBy('at','desc').limit(300).onSnapshot(snap=>{if(!snap.metadata.fromCache)clearTimeout(to);ideas=new Map(snap.docs.map(d=>[d.id,d.data()]));$('live').hidden=false;render()},()=>{clearTimeout(to);$('vstate').textContent='Les idées ne sont pas joignables pour le moment.'});
+db.collection('votes').onSnapshot(snap=>{const c={};let me=null;snap.docs.forEach(d=>{const ids=(d.data()||{}).ids;if(Array.isArray(ids))ids.forEach(i=>{if(typeof i==='string')c[i]=(c[i]||0)+1});if(d.id===uid)me=ids});counts=c;if(!busy)mine=new Set(Array.isArray(me)?me:[]);render()},()=>{});
+})();
+const eggSvg='<svg viewBox="40 40 140 140" aria-hidden="true"><g transform="translate(16 26) scale(.82)"><path d="M62 150 C 92 168, 140 162, 160 132 C 140 140, 118 140, 104 130"/><path d="M104 130 C 84 116, 86 94, 100 80 C 114 66, 112 50, 104 42 C 96 33, 100 22, 112 22 C 120 22, 124 28, 128 36 L 138 44"/></g></svg>';
+let eggOn=false;
+function egg(){if(eggOn)return;eggOn=true;const w=document.createElement('div');w.className='egg';w.setAttribute('aria-hidden','true');
+w.innerHTML='<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 Q75 10 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V60 H0Z" fill="#8DB8E8" opacity=".55"/></svg><div class="sw">'+eggSvg+'</div>';
+const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent='Bien vu, tu as trouvé le cygne caché du Crew !';
+document.body.append(w,t);setTimeout(()=>{w.remove();t.remove();eggOn=false},4800)}
+let clicks=[];document.querySelector('.hb a').addEventListener('click',()=>{const now=Date.now();clicks=clicks.filter(c=>now-c<2000);clicks.push(now);if(clicks.length>=5){clicks=[];egg()}});
+const kon=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let ki=0;
+addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;ki=k===kon[ki]?ki+1:(k===kon[0]?1:0);if(ki===kon.length){ki=0;egg()}});
+const it=$('intro');if(it){it.addEventListener('click',()=>it.classList.add('skip'));const v=it.querySelector('video');v.addEventListener('ended',()=>setTimeout(()=>it.classList.add('skip'),350));v.addEventListener('error',()=>it.classList.add('skip'));const pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(()=>it.classList.add('skip'))}
+
+$('again').addEventListener('click',()=>{$('idee').value='';$('cnt').textContent='0 / 400';$('fiBody').style.display='grid';$('done').classList.remove('on')});
+$('qf').addEventListener('submit',e=>{e.preventDefault();$('idee').value=$('qi').value;$('cnt').textContent=$('idee').value.length+' / 400';location.hash='idees';setTimeout(()=>$('idee').focus(),50)});
+$('fc').addEventListener('submit',async e=>{e.preventDefault();const n=$('nom').value.trim(),m=$('mail').value.trim(),msg=$('msg').value.trim();
+if(!n){$('nom').focus();return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('mail').focus();return}if(!msg){$('msg').focus();return}
+if($('fc').querySelector('[name=botcheck]').checked)return;
+const btn=$('fc').querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Envoi…';
+try{await sendMail('Contact : '+$('sujet').value,{name:n,email:m,'Je viens pour':$('sujet').value,message:msg.slice(0,3000)});$('done2Txt').textContent='Ton message a bien été envoyé. Le bureau te répond au plus vite.'}
+catch(err){if(!err||!err.demo){$('fcErr').textContent=FAIL;$('fcErr').hidden=false;btn.disabled=false;btn.textContent='Envoyer';return}$('done2Txt').textContent=DEMO}
+btn.disabled=false;btn.textContent='Envoyer';$('fcErr').hidden=true;$('fcBody').style.display='none';$('done2').classList.add('on')});
+}
+</script>
+</body>
+</html>
