@@ -131,7 +131,7 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border
 <section class="pulse"><div class="w pg">
 <div class="cd"><p class="lab">Prochain événement</p><h3 class="big" id="cdT">Bientôt annoncé</h3>
 <div class="cdn off" id="cdN"><div><b>--</b><span>jours</span></div><div><b>--</b><span>heures</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>sec</span></div></div>
-<p id="cdL">Le bureau prépare la suite. Reste branché !</p></div>
+<p id="cdL">Le bureau prépare la suite. Reste branché !</p><img class="pst" id="cdI" alt="Affiche du prochain événement" hidden></div>
 <div class="poll" id="poll"><p class="lab">Sondage du jour<span class="dot" aria-hidden="true"></span></p><h3 id="pollQ">Chargement…</h3><div id="pollO" role="group"></div><p id="pollN" role="status"></p></div>
 </div></section>
 <section class="sec"><div class="w">
@@ -175,6 +175,12 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border
 .rx button:hover{border-color:var(--rule)}.rx button:active{transform:scale(.92)}
 .rx button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
 .rx button.pop span{animation:bm .35s}
+.pst{display:block;width:100%;max-width:380px;border-radius:4px;margin-top:16px;cursor:zoom-in;border:1px solid var(--line);background:var(--alt)}
+#lb{padding:0;border:0;background:none;max-width:96vw;max-height:96vh;overflow:visible}
+#lb::backdrop{background:rgba(15,34,56,.88)}
+#lb img{max-width:96vw;max-height:92vh;border-radius:4px;display:block}
+#lb button{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0F2238;font-size:22px;cursor:pointer}
+.lgo{height:52px;width:auto;max-width:160px;object-fit:contain}
 .st{justify-self:start;font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 10px;color:var(--mut);white-space:nowrap}
 @media(max-width:700px){.rows>div{grid-template-columns:1fr;gap:8px}}
 </style>
@@ -437,6 +443,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 @keyframes inl{from{opacity:.4;transform:translateX(-28px)}}@keyframes inr{from{opacity:.4;transform:translateX(28px)}}
 }
 </style>
+<dialog id="lb" aria-label="Affiche"><img alt=""><button type="button" aria-label="Fermer">×</button></dialog>
 <div class="fg" id="fg" hidden role="dialog" aria-label="Flappy Cygne"><div class="fgc"><canvas id="fgCv" width="360" height="640"></canvas><button class="fgx" type="button" id="fgX" aria-label="Fermer le jeu">×</button>
 <div class="fgp" id="fgP" hidden><h3 id="fgT">Flappy Cygne</h3><p id="fgS"></p>
 <form id="fgF"><input id="fgN" maxlength="16" placeholder="Ton pseudo" aria-label="Ton pseudo" autocomplete="nickname"><button class="btn f" type="submit">Enregistrer</button></form>
@@ -494,7 +501,7 @@ addEventListener('hashchange',show);show();
 const idx=[['actus','Actualités','Annonces, retours sur les événements et photos.'],['projets','Nos projets','Le programme de l\'année, annoncé dès sa validation.'],['membres','Nos membres','Les étudiants qui font tourner le Crew.'],['bons-plans','Bons plans','Des réductions chez nos partenaires.'],['partenaires','Partenaires','Soutenir le Crew et se faire connaître.']];
 $('idx').innerHTML=idx.map(i=>`<a href="#${i[0]}"><b class="big">${i[1]}</b><span>${i[2]}</span><i aria-hidden="true">→</i></a>`).join('');
 
-const projRow=p=>`<div><span class="d">${esc(p.date_txt)}</span><div><b class="big">${esc(p.titre)}</b><p>${esc(p.texte)}</p></div><span class="st">${esc(p.statut)}</span></div>`;
+const projRow=p=>`<div><span class="d">${esc(p.date_txt)}</span><div><b class="big">${esc(p.titre)}</b><p>${esc(p.texte)}</p>${p.image?`<img class="pst" src="${esc(p.image)}" alt="Affiche : ${esc(p.titre)}" loading="lazy">`:''}</div><span class="st">${esc(p.statut)}</span></div>`;
 const projDefault=[1,2,3].map(()=>({titre:'Projet à venir',texte:'Présenté ici après validation par le bureau.',date_txt:'Date à venir',statut:'En préparation'}));
 $('proj').innerHTML=projDefault.map(projRow).join('');
 
@@ -549,7 +556,7 @@ pf.addEventListener('keydown',e=>{if(e.key==='ArrowRight')openPf(cur+1);if(e.key
 
 
 const deals=[['-10 %','Restaurant','Sur l\'addition, le midi en semaine','CREW10'],['1 offert','Café','Une boisson offerte pour une achetée','CREWCAFE'],['-15 %','Boutique','Sur tout le magasin','CREW15']];
-const dealRow=d=>`<div class="dl"><div class="tp"><b class="big">${esc(d.valeur)}</b><span>${d.exemple?'Exemple':'Partenaire'}</span></div><div class="bt"><b>${esc(d.partenaire)}</b><span>${esc(d.detail)}</span>${d.code?`<button class="rv" type="button" aria-expanded="false" data-c="${esc(d.code)}">Afficher le code</button>`:''}</div></div>`;
+const dealRow=d=>`<div class="dl"><div class="tp"><b class="big">${esc(d.valeur)}</b><span>${d.exemple?'Exemple':'Partenaire'}</span></div><div class="bt">${d.image?`<img class="lgo" src="${esc(d.image)}" alt="" loading="lazy">`:''}<b>${esc(d.partenaire)}</b><span>${esc(d.detail)}</span>${d.code?`<button class="rv" type="button" aria-expanded="false" data-c="${esc(d.code)}">Afficher le code</button>`:''}</div></div>`;
 $('deals').innerHTML=deals.map(d=>dealRow({valeur:d[0],partenaire:d[1],detail:d[2],code:d[3],exemple:true})).join('');
 $('deals').addEventListener('click',e=>{const b=e.target.closest('.rv');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.textContent=on?'Code '+b.dataset.c+' · sur présentation de la carte':'Afficher le code'});
 
@@ -627,13 +634,14 @@ async function loadContent(){
   const [pj,bp,mb]=await Promise.allSettled([q('projets?select=*&order=ordre.asc,created_at.desc'),q('bons_plans?select=*&order=ordre.asc,created_at.desc'),q('membres?select=*&order=ordre.asc')]);
   if(pj.status==='fulfilled'&&pj.value.length)$('proj').innerHTML=pj.value.map(projRow).join('');
   if(bp.status==='fulfilled'&&bp.value.length){$('deals').innerHTML=bp.value.map(dealRow).join('');$('dNote').hidden=!bp.value.some(d=>d.exemple)}
-  if(mb.status==='fulfilled'&&mb.value.length){deck=mb.value.filter(m=>poles.includes(m.pole)).map(m=>({pole:m.pole,role:m.role,txt:m.mission,name:m.nom||'Prénom Nom',photo:''}));buildM()}
+  if(mb.status==='fulfilled'&&mb.value.length){deck=mb.value.filter(m=>poles.includes(m.pole)).map(m=>({pole:m.pole,role:m.role,txt:m.mission,name:m.nom||'Prénom Nom',photo:m.image||''}));buildM()}
 }
 // compte à rebours
 let evt=null;
-async function loadEvt(){try{const r=await q('evenements?select=titre,lieu,debut&debut=gt.'+encodeURIComponent(new Date().toISOString())+'&order=debut.asc&limit=1');evt=r[0]||null}catch(e){}tick()}
+async function loadEvt(){try{const r=await q('evenements?select=titre,lieu,debut,image&debut=gt.'+encodeURIComponent(new Date().toISOString())+'&order=debut.asc&limit=1');evt=r[0]||null}catch(e){}tick()}
 const pad=n=>String(n).padStart(2,'0');
 function tick(){const box=$('cdN'),b=box.querySelectorAll('b');
+  const ci=$('cdI');if(evt&&evt.image){if(ci.getAttribute('src')!==evt.image)ci.src=evt.image;ci.hidden=false}else ci.hidden=true;
   if(!evt){box.classList.add('off');b.forEach(x=>x.textContent='--');$('cdT').textContent='Bientôt annoncé';$('cdL').textContent='Le bureau prépare la suite. Reste branché !';return}
   const t=Date.parse(evt.debut),ms=t-Date.now();if(ms<=0){evt=null;loadEvt();return}
   box.classList.remove('off');const s=Math.floor(ms/1000);[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].forEach((v,i)=>{const x=i?pad(v):String(v);if(b[i].textContent!==x)b[i].textContent=x});
@@ -653,9 +661,9 @@ $('pollO').addEventListener('click',async e=>{const b=e.target.closest('.po');if
   try{await rpc('voter_sondage',{p_sondage:poll.id,p_device:DEV,p_choix:k})}catch(err){poll=prev;drawPoll()}pollBusy=false;loadPoll()});
 // actus + réactions
 const EMO=['🔥','😂','👏','❤️'];let actus=null,reac={},rxBusy=false;
-async function loadActus(){try{const [a,r]=await Promise.all([q('actus?select=id,titre,texte,tag,created_at&order=created_at.desc&limit=60'),rpc('reactions_actus',{p_device:DEV})]);if(rxBusy)return;actus=a;reac={};r.forEach(x=>{(reac[x.actu_id]=reac[x.actu_id]||{})[x.emoji]={n:+x.n,me:x.moi}});drawActus()}catch(e){}}
+async function loadActus(){try{const [a,r]=await Promise.all([q('actus?select=id,titre,texte,tag,image,created_at&order=created_at.desc&limit=60'),rpc('reactions_actus',{p_device:DEV})]);if(rxBusy)return;actus=a;reac={};r.forEach(x=>{(reac[x.actu_id]=reac[x.actu_id]||{})[x.emoji]={n:+x.n,me:x.moi}});drawActus()}catch(e){}}
 function drawActus(){if(!actus||!actus.length)return;const box=$('actus');
-  box.innerHTML=actus.map(a=>`<div data-id="${a.id}"><span class="d">${fr.format(new Date(a.created_at))}</span><div><b class="big">${esc(a.titre)}</b>${a.texte?`<p>${esc(a.texte).replace(/\n/g,'<br>')}</p>`:''}<div class="rx">${EMO.map(e=>{const x=(reac[a.id]||{})[e]||{n:0,me:false};return `<button type="button" data-e="${e}" aria-pressed="${x.me}" aria-label="Réagir ${e}, ${x.n}">${e}<span>${x.n||''}</span></button>`}).join('')}</div></div><span class="st">${esc(a.tag)}</span></div>`).join('')}
+  box.innerHTML=actus.map(a=>`<div data-id="${a.id}"><span class="d">${fr.format(new Date(a.created_at))}</span><div><b class="big">${esc(a.titre)}</b>${a.texte?`<p>${esc(a.texte).replace(/\n/g,'<br>')}</p>`:''}${a.image?`<img class="pst" src="${esc(a.image)}" alt="" loading="lazy">`:''}<div class="rx">${EMO.map(e=>{const x=(reac[a.id]||{})[e]||{n:0,me:false};return `<button type="button" data-e="${e}" aria-pressed="${x.me}" aria-label="Réagir ${e}, ${x.n}">${e}<span>${x.n||''}</span></button>`}).join('')}</div></div><span class="st">${esc(a.tag)}</span></div>`).join('')}
 $('actus').addEventListener('click',async e=>{const b=e.target.closest('.rx button');if(!b)return;const id=b.closest('[data-id]').dataset.id,em=b.dataset.e;
   const m=reac[id]=reac[id]||{},x=m[em]=m[em]||{n:0,me:false};x.me=!x.me;x.n+=x.me?1:-1;b.setAttribute('aria-pressed',x.me);b.querySelector('span').textContent=x.n||'';b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
   rxBusy=true;try{await rpc('reagir',{p_actu:id,p_device:DEV,p_emoji:em})}catch(err){x.me=!x.me;x.n+=x.me?1:-1;drawActus()}rxBusy=false});
@@ -666,6 +674,7 @@ setInterval(()=>{if(document.hidden)return;if(cur0==='accueil')loadPoll();if(cur
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)crewRefresh(cur0)});
 loadContent();crewRefresh(cur0);
 
+const lb=$('lb');document.addEventListener('click',e=>{const im=e.target.closest('img.pst');if(im){lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.showModal?lb.showModal():lb.setAttribute('open','')}else if(e.target===lb||e.target.closest('#lb button'))lb.close()});
 // ===== Navigation mobile : barre du bas, feuille « Plus », balayage =====
 const sheet=$('sheet');
 $('bnMore').addEventListener('click',()=>{sheet.hidden=false});

@@ -60,6 +60,10 @@ h2.big{font-size:38px;color:var(--navy);margin-bottom:6px}
 .lk{background:none;border:0;padding:0;color:var(--navy);font-weight:700;text-decoration:underline;cursor:pointer;justify-self:start}
 .bar{height:8px;border-radius:4px;background:var(--bg);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--sky)}
 .empty{color:var(--mut);padding:18px 0}
+.imf{display:grid;gap:8px;font-weight:700;font-size:14px}
+.imf img{max-width:180px;max-height:220px;border-radius:4px;border:1px solid var(--line)}
+.imf input[type=file]{min-height:auto;padding:10px;border-style:dashed;background:var(--bg)}
+.th{width:64px;height:64px;object-fit:cover;border-radius:4px;border:1px solid var(--line);float:left;margin:0 12px 4px 0}
 .seg{display:flex;gap:6px;margin-bottom:14px}
 .seg button{min-height:36px;padding:0 12px;border:1.5px solid var(--line);border-radius:4px;background:#fff;font-weight:700;cursor:pointer}
 .seg button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
@@ -111,19 +115,19 @@ async function start(){if(recovery)return;const {data:{session}}=await sb.auth.g
 const S={
  idees:{t:'Idées',custom:idees},
  actus:{t:'Actus',table:'actus',order:['created_at',false],sub:'Les actus apparaissent dans l’onglet Actualités, avec les réactions des étudiants.',
-   f:[['titre','Titre','text',1],['texte','Texte','area'],['tag','Étiquette','sel',0,['Annonce','Événement','Retour','Info','Partenaire']]],
+   f:[['titre','Titre','text',1],['texte','Texte','area'],['tag','Étiquette','sel',0,['Annonce','Événement','Retour','Info','Partenaire']],['image','Affiche ou photo','img']],
    show:x=>[x.titre,x.texte,x.tag+' · '+fmt(x.created_at)]},
  evenements:{t:'Événements',table:'evenements',order:['debut',true],sub:'Le prochain événement à venir s’affiche avec un compte à rebours sur l’accueil.',
-   f:[['titre','Nom de l’événement','text',1],['lieu','Lieu','text'],['debut','Date et heure','dt',1]],
+   f:[['titre','Nom de l’événement','text',1],['lieu','Lieu','text'],['debut','Date et heure','dt',1],['image','Affiche','img']],
    show:x=>[x.titre,x.lieu,fmt(x.debut)+(Date.parse(x.debut)<Date.now()?' · passé':'')]},
  projets:{t:'Projets',table:'projets',order:['ordre',true],sub:'Onglet « Nos projets ». Tant qu’il n’y a aucun projet, le site affiche « Projet à venir ».',
-   f:[['titre','Titre','text',1],['texte','Description','area'],['date_txt','Date affichée','text',0,null,'Ex. Mars 2027'],['statut','Statut','sel',0,['En préparation','Inscriptions ouvertes','Complet','Terminé']],['ordre','Ordre d’affichage','num']],
+   f:[['titre','Titre','text',1],['texte','Description','area'],['date_txt','Date affichée','text',0,null,'Ex. Mars 2027'],['statut','Statut','sel',0,['En préparation','Inscriptions ouvertes','Complet','Terminé']],['image','Affiche','img'],['ordre','Ordre d’affichage','num']],
    show:x=>[x.titre,x.texte,x.date_txt+' · '+x.statut]},
  bons_plans:{t:'Bons plans',table:'bons_plans',order:['ordre',true],sub:'Décoche « Exemple » pour les vraies offres. Le code n’est visible qu’en touchant « Afficher le code ».',
-   f:[['valeur','Réduction','text',1,null,'Ex. -10 %'],['partenaire','Partenaire','text',1],['detail','Détail de l’offre','text'],['code','Code','text'],['exemple','Exemple (offre fictive)','chk'],['ordre','Ordre d’affichage','num']],
+   f:[['valeur','Réduction','text',1,null,'Ex. -10 %'],['partenaire','Partenaire','text',1],['detail','Détail de l’offre','text'],['code','Code','text'],['image','Logo du partenaire','img'],['exemple','Exemple (offre fictive)','chk'],['ordre','Ordre d’affichage','num']],
    show:x=>[x.valeur+' · '+x.partenaire,x.detail,(x.code?'Code '+x.code:'Sans code')+(x.exemple?' · exemple':'')]},
  membres:{t:'Membres',table:'membres',order:['ordre',true],sub:'Le cercle du Crew se met à jour tout seul. Le pôle « Bureau » forme le cercle intérieur.',
-   f:[['nom','Prénom et nom','text',1],['pole','Pôle','sel',1,POLES],['role','Rôle','text',1],['mission','Mission','area'],['ordre','Ordre d’affichage','num']],
+   f:[['nom','Prénom et nom','text',1],['pole','Pôle','sel',1,POLES],['role','Rôle','text',1],['mission','Mission','area'],['image','Photo','img'],['ordre','Ordre d’affichage','num']],
    show:x=>[x.nom,x.mission,x.pole+' · '+x.role]},
  sondages:{t:'Sondage',custom:sondages},
  jeu:{t:'Flappy Cygne',custom:jeu},
@@ -136,19 +140,26 @@ const err=e=>{toast('Erreur : '+(e.message||e));console.error(e)};
 
 // formulaire générique
 function fieldHtml([k,l,ty,req,opts,ph],v){const r=req?' required':'';const val=v==null?'':v;
+  if(ty==='img')return `<div class="imf"><span>${l} <small style="font-weight:400;color:var(--mut)">(facultatif, JPG ou PNG)</small></span>${val?`<img src="${esc(val)}" alt="">`:''}<input type="file" name="${k}" accept="image/jpeg,image/png,image/webp">${val?`<label class="chk"><input type="checkbox" name="${k}__rm">Retirer l’image</label>`:''}</div>`;
   if(ty==='area')return `<label>${l}<textarea name="${k}"${r}>${esc(val)}</textarea></label>`;
   if(ty==='sel')return `<label>${l}<select name="${k}">${opts.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
   if(ty==='chk')return `<label class="chk"><input type="checkbox" name="${k}"${val?' checked':''}>${l}</label>`;
   if(ty==='dt')return `<label>${l}<input type="datetime-local" name="${k}" value="${val?toLocal(val):''}"${r}></label>`;
   return `<label>${l}<input name="${k}" type="${ty==='num'?'number':'text'}" value="${esc(val)}"${ph?` placeholder="${esc(ph)}"`:''}${r}></label>`}
-function readForm(f,fields){const o={};fields.forEach(([k,,ty])=>{const el=f.elements[k];o[k]=ty==='chk'?el.checked:ty==='num'?(+el.value||0):ty==='dt'?new Date(el.value).toISOString():el.value.trim()});return o}
+async function shrink(file){const bm=await createImageBitmap(file);const sc=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(b=>r(b),'image/webp',.85))||file}
+async function upload(table,file){const b=await shrink(file);const path=table+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now())+(b.type==='image/webp'?'.webp':'.'+file.name.split('.').pop());
+  const {error}=await sb.storage.from('affiches').upload(path,b,{contentType:b.type,cacheControl:'31536000'});if(error)throw error;return sb.storage.from('affiches').getPublicUrl(path).data.publicUrl}
+async function readForm(f,fields,table){const o={};for(const [k,,ty] of fields){const el=f.elements[k];
+  if(ty==='img'){const rm=f.elements[k+'__rm'];if(rm&&rm.checked)o[k]=null;else if(el.files[0]){toast('Envoi de l’image…');o[k]=await upload(table,el.files[0])}continue}
+  o[k]=ty==='chk'?el.checked:ty==='num'?(+el.value||0):ty==='dt'?new Date(el.value).toISOString():el.value.trim()}return o}
 async function crud(s,editId){
   const {data,error}=await sb.from(s.table).select('*').order(s.order[0],{ascending:s.order[1]});if(error)return err(error);
   const ed=editId?data.find(x=>x.id===editId):null;
   app.innerHTML=`<h2 class="big">${s.t}</h2><p class="sub">${s.sub}</p><div class="grid"><form class="card" id="cf"><h3 style="font-family:Saira,sans-serif">${ed?'Modifier':'Ajouter'}</h3>${s.f.map(f=>fieldHtml(f,ed?ed[f[0]]:(f[2]==='num'?data.length+1:undefined))).join('')}
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit">${ed?'Enregistrer':'Ajouter'}</button>${ed?'<button class="btn o" type="button" id="cancel">Annuler</button>':''}</div></form>
-  <div class="list">${data.length?data.map(x=>{const [a,b,c]=s.show(x);return `<div class="item"><div><b>${esc(a)}</b>${b?`<p>${esc(b)}</p>`:''}<small>${esc(c)}</small></div><div class="acts"><button class="btn o s" data-e="${x.id}">Modifier</button><button class="btn r s" data-d="${x.id}">Supprimer</button></div></div>`}).join(''):'<p class="empty">Rien pour l’instant.</p>'}</div></div>`;
-  $('cf').onsubmit=async e=>{e.preventDefault();const o=readForm(e.target,s.f);const r=ed?await sb.from(s.table).update(o).eq('id',ed.id):await sb.from(s.table).insert(o);if(r.error)return err(r.error);toast(ed?'Modifié':'Ajouté');crud(s)};
+  <div class="list">${data.length?data.map(x=>{const [a,b,c]=s.show(x);return `<div class="item"><div>${x.image?`<img class="th" src="${esc(x.image)}" alt="">`:''}<b>${esc(a)}</b>${b?`<p>${esc(b)}</p>`:''}<small>${esc(c)}</small></div><div class="acts"><button class="btn o s" data-e="${x.id}">Modifier</button><button class="btn r s" data-d="${x.id}">Supprimer</button></div></div>`}).join(''):'<p class="empty">Rien pour l’instant.</p>'}</div></div>`;
+  $('cf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('[type=submit]');btn.disabled=true;let o;try{o=await readForm(e.target,s.f,s.table)}catch(x){btn.disabled=false;return err(x)}const r=ed?await sb.from(s.table).update(o).eq('id',ed.id):await sb.from(s.table).insert(o);if(r.error){btn.disabled=false;return err(r.error)}toast(ed?'Modifié':'Ajouté');crud(s)};
   if(ed)$('cancel').onclick=()=>crud(s);
   app.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{crud(s,b.dataset.e);scrollTo(0,0)});
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer définitivement ?'))return;const r=await sb.from(s.table).delete().eq('id',b.dataset.d);if(r.error)return err(r.error);toast('Supprimé');crud(s)})}
