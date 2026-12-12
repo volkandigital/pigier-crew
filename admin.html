@@ -197,14 +197,13 @@ async function jeu(){const {data,error}=await sb.rpc('classement');if(error)retu
   ${isSuper?'<div class="card"><h3 style="font-family:Saira,sans-serif;margin-bottom:8px">Nouvelle saison</h3><p class="sub">Efface tous les scores, par exemple avant un tournoi.</p><button class="btn r" id="rs">Réinitialiser le classement</button></div>':''}</div>`;
   if(isSuper)$('rs').onclick=async()=>{if(!confirm('Effacer tous les scores ?'))return;const r=await sb.from('scores').delete().neq('device','');if(r.error)return err(r.error);toast('Classement remis à zéro');jeu()}}
 
-// équipe (réservé aux admins principaux)
+// équipe (visible seulement par l’admin principal ; les comptes principaux n’apparaissent jamais dans la liste)
 async function equipe(){const {data,error}=await sb.from('admins').select('*').order('created_at');if(error)return err(error);
-  const me=(await sb.auth.getUser()).data.user.email;const RL={super:'Tous les droits',membre:'Membre du bureau'};
-  app.innerHTML=`<h2 class="big">Équipe</h2><p class="sub">Les adresses qui ont accès à cet espace. Une fois ajoutée, la personne clique sur « Créer mon accès » avec cette adresse. « Membre du bureau » gère le contenu du site ; « Tous les droits » gère aussi l’équipe et le classement du jeu.</p><div class="grid">
-  <form class="card" id="af"><label>E-mail à autoriser<input name="e" type="email" required></label><label>Droits<select name="r"><option value="membre">Membre du bureau</option><option value="super">Tous les droits</option></select></label><button class="btn" type="submit">Autoriser</button></form>
-  <div class="list">${data.map(x=>`<div class="item"><div><b>${esc(x.email)}<span class="tag ${x.role==='super'?'on':''}">${RL[x.role]||x.role}</span></b><small>${x.email===me?'C’est toi':'Ajouté le '+fmt(x.created_at)}</small></div><div class="acts">${x.email!==me?`<button class="btn o s" data-r="${esc(x.email)}" data-v="${x.role==='super'?'membre':'super'}">${x.role==='super'?'Passer en membre':'Donner tous les droits'}</button><button class="btn r s" data-d="${esc(x.email)}">Retirer</button>`:''}</div></div>`).join('')}</div></div>`;
-  $('af').onsubmit=async e=>{e.preventDefault();const r=await sb.from('admins').insert({email:e.target.e.value.trim().toLowerCase(),role:e.target.r.value});if(r.error)return err(r.error.code==='23505'?{message:'déjà autorisée'}:r.error);toast('Adresse autorisée');equipe()};
-  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const r=await sb.from('admins').update({role:b.dataset.v}).eq('email',b.dataset.r);if(r.error)return err(r.error);toast('Droits modifiés');equipe()});
+  const list=data.filter(x=>x.role!=='super');
+  app.innerHTML=`<h2 class="big">Équipe</h2><p class="sub">Les membres du bureau qui ont accès à cet espace. Une fois l’adresse ajoutée, la personne clique sur « Créer mon accès » avec cette adresse.</p><div class="grid">
+  <form class="card" id="af"><label>E-mail à autoriser<input name="e" type="email" required></label><button class="btn" type="submit">Autoriser</button></form>
+  <div class="list">${list.length?list.map(x=>`<div class="item"><div><b>${esc(x.email)}</b><small>Ajouté le ${fmt(x.created_at)}</small></div><div class="acts"><button class="btn r s" data-d="${esc(x.email)}">Retirer</button></div></div>`).join(''):'<p class="empty">Aucun membre ajouté pour l’instant.</p>'}</div></div>`;
+  $('af').onsubmit=async e=>{e.preventDefault();const r=await sb.from('admins').insert({email:e.target.e.value.trim().toLowerCase(),role:'membre'});if(r.error)return err(r.error.code==='23505'?{message:'déjà autorisée'}:r.error);toast('Adresse autorisée');equipe()};
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Retirer l’accès de '+b.dataset.d+' ?'))return;const r=await sb.from('admins').delete().eq('email',b.dataset.d);if(r.error)return err(r.error);equipe()})}
 
 setTimeout(start,0);
