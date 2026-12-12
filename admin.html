@@ -86,7 +86,7 @@ const fmt=d=>new Date(d).toLocaleString('fr-FR',{day:'numeric',month:'short',hou
 const toLocal=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
 
 // ---------- connexion ----------
-let mode='in',recovery=false;
+let mode='in',recovery=false,isSuper=false;
 function loginView(info){$('tabs').hidden=true;$('out').hidden=true;
   const t={in:['Connexion','Se connecter'],up:['Créer mon accès','Créer mon accès'],reset:['Mot de passe oublié','Recevoir le lien'],newpw:['Nouveau mot de passe','Enregistrer']}[mode];
   app.innerHTML=`<div class="login card"><h1 class="big">${t[0]}</h1><p class="sub">${mode==='up'?'Uniquement pour les adresses autorisées par le bureau. Un e-mail de confirmation te sera envoyé.':mode==='reset'?'Tu vas recevoir un lien pour choisir un nouveau mot de passe.':mode==='newpw'?'Choisis ton nouveau mot de passe.':'Réservé aux membres du bureau du Crew.'}</p>
@@ -105,7 +105,7 @@ $('out').onclick=async()=>{await sb.auth.signOut();mode='in';loginView()};
 
 async function start(){if(recovery)return;const {data:{session}}=await sb.auth.getSession();if(!session)return loginView();
   const {data:ok}=await sb.rpc('is_admin');if(!ok){await sb.auth.signOut();mode='in';return loginView({t:'Ce compte n’a pas accès à l’espace bureau. Demande à un membre du bureau de t’ajouter dans l’onglet Équipe.'})}
-  $('out').hidden=false;$('tabs').hidden=false;nav()}
+  const {data:su}=await sb.rpc('is_super');isSuper=!!su;$('out').hidden=false;$('tabs').hidden=false;nav()}
 
 // ---------- sections ----------
 const S={
@@ -127,9 +127,9 @@ const S={
    show:x=>[x.nom,x.mission,x.pole+' · '+x.role]},
  sondages:{t:'Sondage',custom:sondages},
  jeu:{t:'Flappy Cygne',custom:jeu},
- equipe:{t:'Équipe',custom:equipe}};
+ equipe:{t:'Équipe',custom:equipe,super:true}};
 let cur='idees';
-function nav(){$('tabs').innerHTML=Object.entries(S).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${v.t}${k==='idees'?'<b id="nb" hidden></b>':''}</button>`).join('');
+function nav(){if(!isSuper&&S[cur].super)cur='idees';$('tabs').innerHTML=Object.entries(S).filter(([k,v])=>isSuper||!v.super).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${v.t}${k==='idees'?'<b id="nb" hidden></b>':''}</button>`).join('');
   $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;nav()});badge();const s=S[cur];s.custom?s.custom():crud(s)}
 async function badge(){const {count}=await sb.from('idees').select('id',{count:'exact',head:true}).eq('statut','attente');const b=$('nb');if(b&&count){b.hidden=false;b.textContent=count}}
 const err=e=>{toast('Erreur : '+(e.message||e));console.error(e)};
@@ -183,16 +183,17 @@ async function sondages(){
 async function jeu(){const {data,error}=await sb.rpc('classement');if(error)return err(error);
   app.innerHTML=`<h2 class="big">Flappy Cygne</h2><p class="sub">Accessible depuis l’accueil, le menu et le lien pigiercrew.fr/#flappy.</p>
   <div class="grid"><div class="card"><h3 style="font-family:Saira,sans-serif;margin-bottom:12px">Top 10</h3>${data.length?'<ol style="margin:0;padding-left:20px">'+data.map(x=>`<li>${esc(x.pseudo)} · <b>${x.score}</b></li>`).join('')+'</ol>':'<p class="empty">Aucun score.</p>'}</div>
-  <div class="card"><h3 style="font-family:Saira,sans-serif;margin-bottom:8px">Nouvelle saison</h3><p class="sub">Efface tous les scores, par exemple avant un tournoi.</p><button class="btn r" id="rs">Réinitialiser le classement</button></div></div>`;
-  $('rs').onclick=async()=>{if(!confirm('Effacer tous les scores ?'))return;const r=await sb.from('scores').delete().neq('device','');if(r.error)return err(r.error);toast('Classement remis à zéro');jeu()}}
+  ${isSuper?'<div class="card"><h3 style="font-family:Saira,sans-serif;margin-bottom:8px">Nouvelle saison</h3><p class="sub">Efface tous les scores, par exemple avant un tournoi.</p><button class="btn r" id="rs">Réinitialiser le classement</button></div>':''}</div>`;
+  if(isSuper)$('rs').onclick=async()=>{if(!confirm('Effacer tous les scores ?'))return;const r=await sb.from('scores').delete().neq('device','');if(r.error)return err(r.error);toast('Classement remis à zéro');jeu()}}
 
-// équipe
+// équipe (réservé aux admins principaux)
 async function equipe(){const {data,error}=await sb.from('admins').select('*').order('created_at');if(error)return err(error);
-  const me=(await sb.auth.getUser()).data.user.email;
-  app.innerHTML=`<h2 class="big">Équipe</h2><p class="sub">Les adresses qui ont accès à cet espace. Une fois ajoutée, la personne clique sur « Créer mon accès » avec cette adresse.</p><div class="grid">
-  <form class="card" id="af"><label>E-mail à autoriser<input name="e" type="email" required></label><button class="btn" type="submit">Autoriser</button></form>
-  <div class="list">${data.map(x=>`<div class="item"><div><b>${esc(x.email)}</b><small>${x.email===me?'C’est toi':'Ajouté le '+fmt(x.created_at)}</small></div><div class="acts">${x.email!==me?`<button class="btn r s" data-d="${esc(x.email)}">Retirer</button>`:''}</div></div>`).join('')}</div></div>`;
-  $('af').onsubmit=async e=>{e.preventDefault();const r=await sb.from('admins').insert({email:e.target.e.value.trim().toLowerCase()});if(r.error)return err(r.error.code==='23505'?{message:'déjà autorisée'}:r.error);toast('Adresse autorisée');equipe()};
+  const me=(await sb.auth.getUser()).data.user.email;const RL={super:'Tous les droits',membre:'Membre du bureau'};
+  app.innerHTML=`<h2 class="big">Équipe</h2><p class="sub">Les adresses qui ont accès à cet espace. Une fois ajoutée, la personne clique sur « Créer mon accès » avec cette adresse. « Membre du bureau » gère le contenu du site ; « Tous les droits » gère aussi l’équipe et le classement du jeu.</p><div class="grid">
+  <form class="card" id="af"><label>E-mail à autoriser<input name="e" type="email" required></label><label>Droits<select name="r"><option value="membre">Membre du bureau</option><option value="super">Tous les droits</option></select></label><button class="btn" type="submit">Autoriser</button></form>
+  <div class="list">${data.map(x=>`<div class="item"><div><b>${esc(x.email)}<span class="tag ${x.role==='super'?'on':''}">${RL[x.role]||x.role}</span></b><small>${x.email===me?'C’est toi':'Ajouté le '+fmt(x.created_at)}</small></div><div class="acts">${x.email!==me?`<button class="btn o s" data-r="${esc(x.email)}" data-v="${x.role==='super'?'membre':'super'}">${x.role==='super'?'Passer en membre':'Donner tous les droits'}</button><button class="btn r s" data-d="${esc(x.email)}">Retirer</button>`:''}</div></div>`).join('')}</div></div>`;
+  $('af').onsubmit=async e=>{e.preventDefault();const r=await sb.from('admins').insert({email:e.target.e.value.trim().toLowerCase(),role:e.target.r.value});if(r.error)return err(r.error.code==='23505'?{message:'déjà autorisée'}:r.error);toast('Adresse autorisée');equipe()};
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const r=await sb.from('admins').update({role:b.dataset.v}).eq('email',b.dataset.r);if(r.error)return err(r.error);toast('Droits modifiés');equipe()});
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Retirer l’accès de '+b.dataset.d+' ?'))return;const r=await sb.from('admins').delete().eq('email',b.dataset.d);if(r.error)return err(r.error);equipe()})}
 
 setTimeout(start,0);
