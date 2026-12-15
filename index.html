@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="icone-bleu.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light;--navy:#1A4067;--sky:#8DB8E8;--bg:#fff;--alt:#F2F5F9;--ink:#0F2238;--mut:#55657A;--rule:#0F2238;--line:#D5DFEB;--head:#1A4067}
+:root{color-scheme:light;--navy:#1A4067;--sky:#8DB8E8;--gold:#F2B84B;--bg:#fff;--alt:#F2F5F9;--ink:#0F2238;--mut:#55657A;--rule:#0F2238;--line:#D5DFEB;--head:#1A4067}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0B1726;--alt:#10203A;--ink:#EEF3F9;--mut:#9FB0C4;--rule:#3A4E68;--line:#22364F;--head:#EEF3F9}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0B1726;--alt:#10203A;--ink:#EEF3F9;--mut:#9FB0C4;--rule:#3A4E68;--line:#22364F;--head:#EEF3F9}
 :root[data-theme=light]{color-scheme:light}
@@ -27,7 +27,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .w{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border:2px solid currentColor;border-radius:4px;font-family:Saira,sans-serif;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;background:none;transition:background .15s,color .15s}
 .btn.f{background:var(--navy);border-color:var(--navy);color:#fff}.btn.f:hover{background:#0F2238;border-color:#0F2238}
-.btn.wh{background:#fff;border-color:#fff;color:var(--navy)}.btn.wh:hover{background:var(--sky);border-color:var(--sky)}
+.btn.wh{background:#fff;border-color:#fff;color:var(--navy)}
+.btn.go{background:var(--gold);border-color:var(--gold);color:#0F2238}
+.btn.go:hover{background:#FFD27A;border-color:#FFD27A}.btn.wh:hover{background:var(--sky);border-color:var(--sky)}
 .btn.ol{color:#fff}.btn.ol:hover{background:#fff;color:var(--navy)}
 .note{font-size:13px;color:var(--mut);margin-top:18px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -56,7 +58,7 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border
 .tabs a[aria-current=page]{background:#fff;border-color:#fff;color:var(--navy)}
 </style>
 <header><div class="w">
-<div class="hb"><a href="#accueil" aria-label="Pigier Crew, accueil"><img src="logo-blanc.svg" alt="Pigier Crew"></a><a class="btn wh" href="#contact">Rejoindre</a></div>
+<div class="hb"><a href="#accueil" aria-label="Pigier Crew, accueil"><img src="logo-blanc.svg" alt="Pigier Crew"></a><a class="btn go" href="#contact">Rejoindre</a></div>
 <nav class="tabs" id="tabs" aria-label="Onglets"></nav>
 </div></header>
 
@@ -98,7 +100,7 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border
 </style>
 <div data-tab="accueil" hidden>
 <section class="hero"><div class="w">
-<div><h1 class="big">Le BDE de<span>Pigier Valenciennes</span></h1><p>Le Crew fait vivre le campus, entre deux semaines en entreprise.</p><div class="cta"><a class="btn wh" href="#contact">Rejoindre le Crew</a><a class="btn ol" href="#projets">Nos projets</a></div></div>
+<div><h1 class="big">Le BDE de<span>Pigier Valenciennes</span></h1><p>Le Crew fait vivre le campus, entre deux semaines en entreprise.</p><div class="cta"><a class="btn go" href="#contact">Rejoindre le Crew</a><a class="btn ol" href="#projets">Nos projets</a></div></div>
 <div class="crest"><img src="logo-blanc.svg" alt="Logo Pigier Crew, le cygne de Valenciennes"></div>
 </div></section>
 <style>
@@ -110,9 +112,9 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border
 .cd h3{font-size:clamp(32px,4.4vw,50px);color:var(--head)}
 .cdn{display:flex;gap:10px;margin:20px 0 14px}
 .cdn div{flex:1;max-width:96px;background:var(--navy);color:#fff;border-radius:4px;text-align:center;padding:10px 4px 8px}
-.cdn b{display:block;font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+.cdn b{color:var(--gold);display:block;font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1;font-variant-numeric:tabular-nums}
 .cdn span{font-size:12px;font-weight:700;color:var(--sky);text-transform:uppercase;letter-spacing:.06em}
-.cdn.off div{background:var(--line);color:var(--mut)}.cdn.off span{color:var(--mut)}
+.cdn.off div{background:var(--line);color:var(--mut)}.cdn.off b{color:var(--mut)}.cdn.off span{color:var(--mut)}
 #cdL{color:var(--mut);font-weight:500}
 .lab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2FB36B;margin-left:8px;vertical-align:1px;animation:pu 2s infinite;box-shadow:0 0 0 0 rgba(47,179,107,.5)}
 .poll h3{font-family:Saira,sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,28px);line-height:1.2;color:var(--head);margin-bottom:18px}
@@ -148,11 +150,11 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border
 .gm p{color:#DCE6F2;font-size:18px;margin:16px 0 26px;max-width:40ch}
 .gm ol{list-style:none;margin:0;padding:0;border-top:2px solid rgba(255,255,255,.3)}
 .gm li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15);font-family:Saira,sans-serif;font-weight:700;font-size:18px}
-.gm li b{font-family:"Saira Condensed",sans-serif;font-size:26px;color:var(--sky);font-variant-numeric:tabular-nums}
+.gm li b{font-family:"Saira Condensed",sans-serif;font-size:26px;color:var(--gold);font-variant-numeric:tabular-nums}
 .gm li span{color:#9FB0C4;margin-right:10px}
 @media(max-width:800px){.gm .w{grid-template-columns:1fr}}
 </style>
-<section class="gm sec"><div class="w"><div><p class="lab" style="color:var(--sky)">Le jeu du Crew</p><h2 class="big">Flappy Cygne</h2><p>Fais voler le cygne entre les colonnes. Ça accélère, ça se resserre, certaines bougent… Seuls les meilleurs entrent au classement.</p><a class="btn wh" href="#flappy">Jouer</a></div>
+<section class="gm sec"><div class="w"><div><p class="lab" style="color:var(--sky)">Le jeu du Crew</p><h2 class="big">Flappy Cygne</h2><p>Fais voler le cygne entre les colonnes. Ça accélère, ça se resserre, certaines bougent… Seuls les meilleurs entrent au classement.</p><a class="btn go" href="#flappy">Jouer</a></div>
 <div><p class="lab" style="color:#9FB0C4">Top 3 du Crew</p><ol id="top3"><li><span>—</span>Personne encore<b>0</b></li></ol></div></div></section>
 <section class="ib sec"><div class="w">
 <h2 class="big">Une idée pour le Crew ?</h2>
@@ -349,7 +351,7 @@ textarea{min-height:140px;resize:vertical}
 .vb:disabled{opacity:.5;cursor:default}
 .it p{font-size:17px;overflow-wrap:anywhere}
 .it small{display:block;color:var(--mut);font-size:14px;margin-top:6px}
-.it .top{display:inline-block;font-size:12px;font-weight:700;background:var(--sky);color:#0F2238;border-radius:4px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.it .top{display:inline-block;font-size:12px;font-weight:700;background:var(--gold);color:#0F2238;border-radius:4px;padding:2px 8px;margin-left:8px;vertical-align:2px}
 .bump b{animation:bm .35s}
 @keyframes bm{40%{transform:scale(1.35)}}
 #vstate{color:var(--mut);padding:18px 0}
