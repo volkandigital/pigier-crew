@@ -113,6 +113,7 @@ async function start(){if(recovery)return;const {data:{session}}=await sb.auth.g
 
 // ---------- sections ----------
 const S={
+ messages:{t:'Messages',custom:messages},
  idees:{t:'Idées',custom:idees},
  actus:{t:'Actus',table:'actus',order:['created_at',false],sub:'Les actus apparaissent dans l’onglet Actualités, avec les réactions des étudiants.',
    f:[['titre','Titre','text',1],['texte','Texte','area'],['tag','Étiquette','sel',0,['Annonce','Événement','Retour','Info','Partenaire']],['image','Affiche ou photo','img']],
@@ -132,10 +133,11 @@ const S={
  sondages:{t:'Sondage',custom:sondages},
  jeu:{t:'Flappy Cygne',custom:jeu},
  equipe:{t:'Équipe',custom:equipe,super:true}};
-let cur='idees';
-function nav(){if(!isSuper&&S[cur].super)cur='idees';$('tabs').innerHTML=Object.entries(S).filter(([k,v])=>isSuper||!v.super).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${v.t}${k==='idees'?'<b id="nb" hidden></b>':''}</button>`).join('');
+let cur='messages';
+function nav(){if(!isSuper&&S[cur].super)cur='messages';$('tabs').innerHTML=Object.entries(S).filter(([k,v])=>isSuper||!v.super).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${v.t}${k==='idees'?'<b id="nb" hidden></b>':k==='messages'?'<b id="nm" hidden></b>':''}</button>`).join('');
   $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;nav()});badge();const s=S[cur];s.custom?s.custom():crud(s)}
-async function badge(){const {count}=await sb.from('idees').select('id',{count:'exact',head:true}).eq('statut','attente');const b=$('nb');if(b&&count){b.hidden=false;b.textContent=count}}
+async function badge(){const {count}=await sb.from('idees').select('id',{count:'exact',head:true}).eq('statut','attente');const b=$('nb');if(b){b.hidden=!count;b.textContent=count}
+  const {count:c2}=await sb.from('messages').select('id',{count:'exact',head:true}).eq('lu',false);const m=$('nm');if(m){m.hidden=!c2;m.textContent=c2}}
 const err=e=>{toast('Erreur : '+(e.message||e));console.error(e)};
 
 // formulaire générique
@@ -163,6 +165,16 @@ async function crud(s,editId){
   if(ed)$('cancel').onclick=()=>crud(s);
   app.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{crud(s,b.dataset.e);scrollTo(0,0)});
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer définitivement ?'))return;const r=await sb.from(s.table).delete().eq('id',b.dataset.d);if(r.error)return err(r.error);toast('Supprimé');crud(s)})}
+
+// messages du formulaire de contact
+async function messages(){const {data,error}=await sb.from('messages').select('*').order('created_at',{ascending:false});if(error)return err(error);
+  app.innerHTML=`<h2 class="big">Messages</h2><p class="sub">Les messages envoyés depuis la page Contact du site. Réponds depuis contact@pigiercrew.fr avec le bouton « Répondre ».</p>
+  <div class="list">${data.length?data.map(x=>`<div class="item" style="${x.lu?'':'border-color:#F2B84B;box-shadow:inset 4px 0 0 #F2B84B'}"><div><b>${esc(x.nom)}${x.lu?'':'<span class="tag" style="background:#F2B84B;color:#0F2238">Nouveau</span>'}</b><small>${esc(x.sujet)} · ${esc(x.email)} · ${fmt(x.created_at)}</small><p style="color:var(--ink);margin-top:8px">${esc(x.message)}</p></div>
+  <div class="acts"><a class="btn s" href="mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Re : '+x.sujet+' · Pigier Crew')}" data-l="${x.id}">Répondre</a><button class="btn o s" data-t="${x.id}" data-v="${!x.lu}">${x.lu?'Marquer non lu':'Marquer lu'}</button><button class="btn r s" data-d="${x.id}">Supprimer</button></div></div>`).join(''):'<p class="empty">Aucun message pour l’instant.</p>'}</div>`;
+  const mark=async(id,v)=>{const r=await sb.from('messages').update({lu:v}).eq('id',id);if(r.error)return err(r.error);messages();badge()};
+  app.querySelectorAll('[data-l]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>mark(a.dataset.l,true),300)));
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>mark(b.dataset.t,b.dataset.v==='true'));
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer ce message ?'))return;const r=await sb.from('messages').delete().eq('id',b.dataset.d);if(r.error)return err(r.error);messages();badge()})}
 
 // idées
 let ideeF='attente';

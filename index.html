@@ -318,7 +318,7 @@ textarea{min-height:140px;resize:vertical}
 <div data-tab="idees" hidden>
 <section class="ph"><div class="w"><h2 class="big">Boîte à idées</h2><p>Une idée d'événement, de sortie ou d'amélioration pour le campus ? Envoie-la au bureau : les idées retenues sont publiées ici, et tout le monde peut voter.</p></div></section>
 <section class="sec"><div class="w two">
-<div class="steps"><div><i class="big">1</i><span>Tu proposes ton idée, avec ton prénom ou en anonyme.</span></div><div><i class="big">2</i><span>Le bureau la reçoit par mail et l'étudie en réunion.</span></div><div><i class="big">3</i><span>Si elle est retenue, elle est publiée ici et tout le monde peut voter.</span></div></div>
+<div class="steps"><div><i class="big">1</i><span>Tu proposes ton idée, avec ton prénom ou en anonyme.</span></div><div><i class="big">2</i><span>Le bureau la reçoit dans son espace et l'étudie en réunion.</span></div><div><i class="big">3</i><span>Si elle est retenue, elle est publiée ici et tout le monde peut voter.</span></div></div>
 <form class="fm" id="fi" novalidate>
 <div id="fiBody" style="display:grid;gap:18px">
 <label for="idee">Ton idée<textarea id="idee" maxlength="400" placeholder="Décris ton idée en quelques lignes"></textarea></label><span class="cnt" id="cnt">0 / 400</span>
@@ -627,8 +627,9 @@ $('fc').addEventListener('submit',async e=>{e.preventDefault();const n=$('nom').
 if(!n){$('nom').focus();return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('mail').focus();return}if(!msg){$('msg').focus();return}
 if($('fc').querySelector('[name=botcheck]').checked)return;
 const btn=$('fc').querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Envoi…';
-try{await sendMail('Contact : '+$('sujet').value,{name:n,email:m,'Je viens pour':$('sujet').value,message:msg.slice(0,3000)});$('done2Txt').textContent='Ton message a bien été envoyé. Le bureau te répond au plus vite.'}
-catch(err){if(!err||!err.demo){$('fcErr').textContent=FAIL;$('fcErr').hidden=false;btn.disabled=false;btn.textContent='Envoyer';return}$('done2Txt').textContent=DEMO}
+const r=await Promise.allSettled([rpc('envoyer_message',{p_nom:n,p_email:m,p_sujet:$('sujet').value,p_message:msg.slice(0,3000)}),sendMail('Contact : '+$('sujet').value,{name:n,email:m,'Je viens pour':$('sujet').value,message:msg.slice(0,3000)})]);
+if(r[0].status!=='fulfilled'&&r[1].status!=='fulfilled'){$('fcErr').textContent=FAIL;$('fcErr').hidden=false;btn.disabled=false;btn.textContent='Envoyer';return}
+$('done2Txt').textContent='Ton message a bien été envoyé. Le bureau te répond au plus vite par mail.';
 btn.disabled=false;btn.textContent='Envoyer';$('fcErr').hidden=true;$('fcBody').style.display='none';$('done2').classList.add('on')});
 // ===== Contenu depuis Supabase =====
 const fr=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short'});
